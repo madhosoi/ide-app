@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-theme="madhosoi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editing · IDE</title>
+<meta name="description" content="Several selections, growing the selection, brackets, folding, indentation">
+<meta property="og:title" content="Editing · IDE">
+<meta property="og:description" content="Several selections, growing the selection, brackets, folding, indentation">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#222222">
+<link rel="icon" type="image/png" href="../icon-64.png">
+<link rel="apple-touch-icon" href="../icon-256.png">
+<link rel="stylesheet" href="../site.css?v0.28.15">
+<script>try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to the content</a>
+
+<nav class="side" aria-label="Guide">
+	<a class="brand" href="../index.html"><img src="../icon-64.png" alt="" width="28" height="28">IDE</a>
+	<button class="goto" type="button" data-goto><span>Go to…</span><kbd>/</kbd></button>
+	<p class="folder">Getting around</p>
+	<ul class="tree">
+		<li><a href="goto.html">Goto Anything</a></li>
+		<li><a href="columns.html">Tabs and columns</a></li>
+		<li><a href="folders.html">Folders</a></li>
+		<li><a href="status-bar.html">Status bar</a></li>
+		<li><a href="keys.html">Keys</a></li>
+	</ul>
+	<p class="folder">Editing</p>
+	<ul class="tree">
+		<li><a href="editing.html" aria-current="page">Editing</a></li>
+		<li><a href="themes.html">Themes</a></li>
+		<li><a href="markdown.html">Markdown preview</a></li>
+		<li><a href="pdf.html">PDF</a></li>
+		<li><a href="session.html">Never losing work</a></li>
+	</ul>
+	<p class="folder">Languages</p>
+	<ul class="tree">
+		<li><a href="languages.html">Language servers</a></li>
+		<li><a href="yaml.html">YAML and Kubernetes manifests</a></li>
+		<li><a href="docker.html">Compose files and Dockerfiles</a></li>
+	</ul>
+	<p class="folder">Terminals and agents</p>
+	<ul class="tree">
+		<li><a href="terminal.html">Terminal</a></li>
+		<li><a href="completion.html">Suggestions and completion</a></li>
+		<li><a href="ide-command.html">The ide command</a></li>
+		<li><a href="agents.html">Coding agents</a></li>
+		<li><a href="production.html">Production</a></li>
+	</ul>
+	<p class="folder">Hosts, containers and clusters</p>
+	<ul class="tree">
+		<li><a href="remote.html">Hosts</a></li>
+		<li><a href="containers.html">Containers</a></li>
+		<li><a href="clusters.html">Clusters</a></li>
+	</ul>
+	<p class="folder">Git and the rest</p>
+	<ul class="tree">
+		<li><a href="git.html">Git</a></li>
+		<li><a href="notes.html">Notes</a></li>
+		<li><a href="context.html">Context</a></li>
+		<li><a href="activity.html">Activity</a></li>
+		<li><a href="settings.html">Settings</a></li>
+	</ul>
+</nav>
+
+<div class="tabs" role="navigation" aria-label="Site">
+	<a href="../index.html">IDE</a>
+	<a href="../guide/index.html" aria-current="page">Guide</a>
+	<button class="goto-small" type="button" data-goto>Go to…</button>
+	<a class="get" href="../index.html#download">Download</a>
+</div>
+
+<main id="main" tabindex="-1">
+<article class="prose">
+	<h1 id="editing">Editing</h1>
+<p><span class="shot"><video muted loop playsinline preload="none" poster="../media/editing.webp" src="../media/editing.mp4" width="2400" height="1440" aria-label="A name changed everywhere with ⌘D, the selection grown by the syntax, and a function folded"></video></span></p>
+<h2 id="several-selections">Several selections</h2>
+<p>⌘D selects the word at the cursor, and each time after it the next place
+that text is at, for what is typed to change them all at once. ⌥-drag, or
+⌃⇧↑ and ⌃⇧↓, select a column over several lines. Typing, deleting, the
+arrows, copying and pasting act at every selection, and ⎋ goes back to one.</p>
+<h2 id="growing-the-selection">Growing the selection</h2>
+<p>⌥↑ grows the selection by what the text is made of: the word, the string,
+what is in brackets and the brackets with it, the line, the block; ⌥↓ goes
+back a step. ⌘L selects the line.</p>
+<h2 id="lines">Lines</h2>
+<p>⇧⌘D duplicates the line or the selection, ⌃⌘↑ and ⌃⌘↓ move the lines, and
+⌘/ comments them. ⌘C and ⌘X without a selection take the whole line. ⌃. and
+⌃, go to the next and the previous change from <a href="git.html">git</a>, and F8 to the
+next problem.</p>
+<h2 id="brackets-and-quotes">Brackets and quotes</h2>
+<p>Brackets and quotes come in pairs, as in Sublime Text: typing <code>(</code>, <code>[</code>, <code>{</code>
+or a quote before a space, the end of the line or a closing bracket types
+the closing one too; with a selection, both go around it; typing the closing
+one where it already is steps over it, and ⌫ between an empty pair deletes
+both. Quotes do not pair after a letter (an apostrophe), in plain text, nor
+single ones in Markdown and Rust. The bracket next to the cursor and the one
+that matches it are underlined; those in strings and comments match only
+each other.</p>
+<h2 id="folding">Folding</h2>
+<p>A block, the lines after a line indented more than it, is folded with the
+arrow at the right of its number in the gutter, shown while the pointer is
+over the gutter, or with ⌥⌘[ where the cursor is, the block it is in, and
+again for the one around it. A block folded shows only its first line,
+with how many lines it hides after it, and an arrow to the right in the
+gutter: a click there, or ⌥⌘], unfolds it; ⇧⌥⌘] unfolds them all, and
+⌥⌘0 folds every block of a level of indentation, as the keys at the top
+of YAML. In YAML, a document folds from its <code>---</code>, and a key with its list
+as indented as it; elsewhere a bracket opened at the end of the line folds
+with the line closing it.</p>
+<p>The arrows and the clicks go over a block folded as over a line; going to
+a line in it, with a search, F8, ⌘R or ⌃G, unfolds it. A line moved with
+⌃⌘↑ or ⌃⌘↓ takes its block folded with it. What is folded follows the
+lines as they are edited, and is kept in the session with each file.</p>
+<h2 id="indentation">Indentation</h2>
+<p>A file follows the indentation it has, or the rule of its language: see
+<a href="settings.html">Settings</a>. ⌃⇧I changes that of the file shown, and turns its
+spaces into tabs or its tabs into spaces.</p>
+<p>Every key is in <a href="keys.html">Keys</a>.</p>
+
+	<div class="turn"><a rel="prev" href="keys.html"><small>Previous</small>Keys</a><a rel="next" href="themes.html"><small>Next</small>Themes</a>
+	</div>
+</article>
+</main>
+
+<footer class="status">
+	<span class="where" data-where>Guide</span>
+	<span class="links"><a href="https://github.com/madhosoi/ide-app/releases">v0.28.15</a><a href="https://github.com/madhosoi/ide-app/issues">Report a problem</a></span>
+	<label class="theme">Theme
+		<select data-theme-pick>
+			<option value="madhosoi">MadHosoi</option>
+			<option value="dracula">Dracula</option>
+			<option value="monokai">Monokai</option>
+			<option value="gruvbox">Gruvbox</option>
+		</select>
+	</label>
+</footer>
+
+<dialog class="palette" aria-label="Go to">
+	<input type="text" placeholder="Go to a feature or a page of the guide" aria-label="Go to" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="found">
+	<ul id="found" role="listbox"></ul>
+</dialog>
+<script>const INDEX=[{"t":"Download","a":"Get the IDE for your Mac","u":"../index.html#download"},{"t":"Agents","a":"On this site","u":"../index.html#agents"},{"t":"Hosts","a":"On this site","u":"../index.html#hosts"},{"t":"Production","a":"On this site","u":"../index.html#production"},{"t":"Kubernetes","a":"On this site","u":"../index.html#kubernetes"},{"t":"Everything else","a":"On this site","u":"../index.html#more"},{"t":"Speed","a":"On this site","u":"../index.html#speed"},{"t":"Goto Anything","a":"⌘P for files, symbols, lines and problems, ⇧⌘P for every command, and lists that learn","u":"../guide/goto.html"},{"t":"Tabs and columns","a":"The Start panel, two columns, what to open beside a file","u":"../guide/columns.html"},{"t":"Folders","a":"The sidebar, folders of the Mac, hosts and containers, the Trash","u":"../guide/folders.html"},{"t":"Status bar","a":"What it tells of a file and of a terminal, and what is clicked","u":"../guide/status-bar.html"},{"t":"Keys","a":"Every shortcut, and the macOS motions","u":"../guide/keys.html"},{"t":"Editing","a":"Several selections, growing the selection, brackets, folding, indentation","u":"../guide/editing.html"},{"t":"Themes","a":"MadHosoi, Dracula, Monokai and Gruvbox","u":"../guide/themes.html"},{"t":"Markdown preview","a":"Tables, alerts, LaTeX, images, emoji and Mermaid","u":"../guide/markdown.html"},{"t":"PDF","a":"The PDF viewer","u":"../guide/pdf.html"},{"t":"Never losing work","a":"Changes not saved, the session, files changed on disk","u":"../guide/session.html"},{"t":"Language servers","a":"Completion and problems with gopls for Go, pyright for Python, and others","u":"../guide/languages.html"},{"t":"YAML and Kubernetes manifests","a":"Problems and completion from the schemas of clusters and CRDs","u":"../guide/yaml.html"},{"t":"Compose files and Dockerfiles","a":"The schema of Compose, and the build checks of Dockerfiles","u":"../guide/docker.html"},{"t":"Terminal","a":"Terminals as tabs, their keys, the short prompt, links, how they open again","u":"../guide/terminal.html"},{"t":"Suggestions and completion","a":"The next command in grey, and what ⇥ can complete","u":"../guide/completion.html"},{"t":"The ide command","a":"Opening files from a terminal, also over ssh","u":"../guide/ide-command.html"},{"t":"Coding agents","a":"Claude Code and pi: what they do, their model and context, and what they ask the IDE","u":"../guide/agents.html"},{"t":"Production","a":"The tab in magenta, and commands asked before they run","u":"../guide/production.html"},{"t":"Hosts","a":"Files edited over ssh, and terminals that go on when the connection is lost","u":"../guide/remote.html"},{"t":"Containers","a":"Docker, Podman and development containers","u":"../guide/containers.html"},{"t":"Clusters","a":"The objects of a Kubernetes context as folders of YAML","u":"../guide/clusters.html"},{"t":"Git","a":"The gutter, diffs, commit and push, rebase, branches, pull requests","u":"../guide/git.html"},{"t":"Notes","a":"Sticky notes, encrypted, in the sidebar on the right","u":"../guide/notes.html"},{"t":"Context","a":"What is known of the word at the cursor: schemas, go doc, man pages","u":"../guide/context.html"},{"t":"Activity","a":"The log of what git, the files, the connections and the terminals did","u":"../guide/activity.html"},{"t":"Settings","a":"settings.json: fonts, indentation, the prompt of the terminals","u":"../guide/settings.html"}]</script>
+<script src="../site.js?v0.28.15"></script>
+</body>
+</html>

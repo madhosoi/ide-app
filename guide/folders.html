@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-theme="madhosoi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folders · IDE</title>
+<meta name="description" content="The sidebar, folders of the Mac, hosts and containers, the Trash">
+<meta property="og:title" content="Folders · IDE">
+<meta property="og:description" content="The sidebar, folders of the Mac, hosts and containers, the Trash">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#222222">
+<link rel="icon" type="image/png" href="../icon-64.png">
+<link rel="apple-touch-icon" href="../icon-256.png">
+<link rel="stylesheet" href="../site.css?v0.28.15">
+<script>try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to the content</a>
+
+<nav class="side" aria-label="Guide">
+	<a class="brand" href="../index.html"><img src="../icon-64.png" alt="" width="28" height="28">IDE</a>
+	<button class="goto" type="button" data-goto><span>Go to…</span><kbd>/</kbd></button>
+	<p class="folder">Getting around</p>
+	<ul class="tree">
+		<li><a href="goto.html">Goto Anything</a></li>
+		<li><a href="columns.html">Tabs and columns</a></li>
+		<li><a href="folders.html" aria-current="page">Folders</a></li>
+		<li><a href="status-bar.html">Status bar</a></li>
+		<li><a href="keys.html">Keys</a></li>
+	</ul>
+	<p class="folder">Editing</p>
+	<ul class="tree">
+		<li><a href="editing.html">Editing</a></li>
+		<li><a href="themes.html">Themes</a></li>
+		<li><a href="markdown.html">Markdown preview</a></li>
+		<li><a href="pdf.html">PDF</a></li>
+		<li><a href="session.html">Never losing work</a></li>
+	</ul>
+	<p class="folder">Languages</p>
+	<ul class="tree">
+		<li><a href="languages.html">Language servers</a></li>
+		<li><a href="yaml.html">YAML and Kubernetes manifests</a></li>
+		<li><a href="docker.html">Compose files and Dockerfiles</a></li>
+	</ul>
+	<p class="folder">Terminals and agents</p>
+	<ul class="tree">
+		<li><a href="terminal.html">Terminal</a></li>
+		<li><a href="completion.html">Suggestions and completion</a></li>
+		<li><a href="ide-command.html">The ide command</a></li>
+		<li><a href="agents.html">Coding agents</a></li>
+		<li><a href="production.html">Production</a></li>
+	</ul>
+	<p class="folder">Hosts, containers and clusters</p>
+	<ul class="tree">
+		<li><a href="remote.html">Hosts</a></li>
+		<li><a href="containers.html">Containers</a></li>
+		<li><a href="clusters.html">Clusters</a></li>
+	</ul>
+	<p class="folder">Git and the rest</p>
+	<ul class="tree">
+		<li><a href="git.html">Git</a></li>
+		<li><a href="notes.html">Notes</a></li>
+		<li><a href="context.html">Context</a></li>
+		<li><a href="activity.html">Activity</a></li>
+		<li><a href="settings.html">Settings</a></li>
+	</ul>
+</nav>
+
+<div class="tabs" role="navigation" aria-label="Site">
+	<a href="../index.html">IDE</a>
+	<a href="../guide/index.html" aria-current="page">Guide</a>
+	<button class="goto-small" type="button" data-goto>Go to…</button>
+	<a class="get" href="../index.html#download">Download</a>
+</div>
+
+<main id="main" tabindex="-1">
+<article class="prose">
+	<h1 id="folders">Folders</h1>
+<p>The sidebar holds as many folders as are opened, of the Mac, of hosts and of
+containers, each a tree with its name in bold. ⌘P looks in all of them,
+naming each file after its folder when there are several. The window is
+named after the folder of the file shown, which new files, relative paths
+and ⌃⇧J go by too. Removing a folder of this Mac (⌃⇧W, or the × on its row)
+closes no tab. Removing one of a host or a container closes the tabs of its
+files, and, if it was the last one of the host, of every file of the host,
+which is then disconnected: but for files with unsaved changes, which stay
+open, and the host connected until they are closed. Closing the last tab of
+a host with no folder of it open disconnects from it too. The tabs of files
+of a host or a container are marked, for them not to be taken for files of
+the Mac: the host or the container after the name, in blue, with its icon
+(a server, or boxes for a container). A folder open, or one that
+holds one, is neither renamed nor moved to the Trash.</p>
+<p>Files added, removed or renamed by other programs show in the sidebar at
+once on the Mac, within two seconds on a host or in a container, and in ⌘P
+a second later; in folders not read yet, once the window gets the focus
+back.</p>
+<p>Drag the right edge of the sidebar to make it wider or narrower, from 140 dp
+to 60% of the window, leaving the editors 300 dp; double-click it to go back
+to 240 dp. The width is kept in <code>window.json</code>.</p>
+<h2 id="the-trash">The Trash</h2>
+<p>⌃⌘⌫ moves the file or the folder selected in the sidebar, or else the file
+shown, to the Trash. When the Trash cannot take it, as on another disk, it
+offers to delete it for good.</p>
+<p>The IDE learns whether a move to the Trash needs asking: where it was
+confirmed every time, it is done without asking, and the status bar and the
+activity log tell why, as &quot;confirmed 20 of 20 times for .log files in
+IDE/build&quot;. It takes 20 answers yes and none no, by the kind of file, in its
+folder and in the folder open of the sidebar; a no in a more specific place
+asks there again, and answers weigh half after 90 days. ⌃⇧⌘⌫ puts back what
+was moved to the Trash last; if it was not asked, it is asked again from
+then on. It always asks for the files of a cluster, those of a host whose
+name matches <code>production_pattern</code>, and a folder with files of changes not
+saved. What is learned stays on this Mac, in <code>~/Library/Application Support/IDE/decide</code>; <code>&quot;decide&quot;: false</code> in the settings stops it. See
+the design of these decisions.</p>
+
+	<div class="turn"><a rel="prev" href="columns.html"><small>Previous</small>Tabs and columns</a><a rel="next" href="status-bar.html"><small>Next</small>Status bar</a>
+	</div>
+</article>
+</main>
+
+<footer class="status">
+	<span class="where" data-where>Guide</span>
+	<span class="links"><a href="https://github.com/madhosoi/ide-app/releases">v0.28.15</a><a href="https://github.com/madhosoi/ide-app/issues">Report a problem</a></span>
+	<label class="theme">Theme
+		<select data-theme-pick>
+			<option value="madhosoi">MadHosoi</option>
+			<option value="dracula">Dracula</option>
+			<option value="monokai">Monokai</option>
+			<option value="gruvbox">Gruvbox</option>
+		</select>
+	</label>
+</footer>
+
+<dialog class="palette" aria-label="Go to">
+	<input type="text" placeholder="Go to a feature or a page of the guide" aria-label="Go to" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="found">
+	<ul id="found" role="listbox"></ul>
+</dialog>
+<script>const INDEX=[{"t":"Download","a":"Get the IDE for your Mac","u":"../index.html#download"},{"t":"Agents","a":"On this site","u":"../index.html#agents"},{"t":"Hosts","a":"On this site","u":"../index.html#hosts"},{"t":"Production","a":"On this site","u":"../index.html#production"},{"t":"Kubernetes","a":"On this site","u":"../index.html#kubernetes"},{"t":"Everything else","a":"On this site","u":"../index.html#more"},{"t":"Speed","a":"On this site","u":"../index.html#speed"},{"t":"Goto Anything","a":"⌘P for files, symbols, lines and problems, ⇧⌘P for every command, and lists that learn","u":"../guide/goto.html"},{"t":"Tabs and columns","a":"The Start panel, two columns, what to open beside a file","u":"../guide/columns.html"},{"t":"Folders","a":"The sidebar, folders of the Mac, hosts and containers, the Trash","u":"../guide/folders.html"},{"t":"Status bar","a":"What it tells of a file and of a terminal, and what is clicked","u":"../guide/status-bar.html"},{"t":"Keys","a":"Every shortcut, and the macOS motions","u":"../guide/keys.html"},{"t":"Editing","a":"Several selections, growing the selection, brackets, folding, indentation","u":"../guide/editing.html"},{"t":"Themes","a":"MadHosoi, Dracula, Monokai and Gruvbox","u":"../guide/themes.html"},{"t":"Markdown preview","a":"Tables, alerts, LaTeX, images, emoji and Mermaid","u":"../guide/markdown.html"},{"t":"PDF","a":"The PDF viewer","u":"../guide/pdf.html"},{"t":"Never losing work","a":"Changes not saved, the session, files changed on disk","u":"../guide/session.html"},{"t":"Language servers","a":"Completion and problems with gopls for Go, pyright for Python, and others","u":"../guide/languages.html"},{"t":"YAML and Kubernetes manifests","a":"Problems and completion from the schemas of clusters and CRDs","u":"../guide/yaml.html"},{"t":"Compose files and Dockerfiles","a":"The schema of Compose, and the build checks of Dockerfiles","u":"../guide/docker.html"},{"t":"Terminal","a":"Terminals as tabs, their keys, the short prompt, links, how they open again","u":"../guide/terminal.html"},{"t":"Suggestions and completion","a":"The next command in grey, and what ⇥ can complete","u":"../guide/completion.html"},{"t":"The ide command","a":"Opening files from a terminal, also over ssh","u":"../guide/ide-command.html"},{"t":"Coding agents","a":"Claude Code and pi: what they do, their model and context, and what they ask the IDE","u":"../guide/agents.html"},{"t":"Production","a":"The tab in magenta, and commands asked before they run","u":"../guide/production.html"},{"t":"Hosts","a":"Files edited over ssh, and terminals that go on when the connection is lost","u":"../guide/remote.html"},{"t":"Containers","a":"Docker, Podman and development containers","u":"../guide/containers.html"},{"t":"Clusters","a":"The objects of a Kubernetes context as folders of YAML","u":"../guide/clusters.html"},{"t":"Git","a":"The gutter, diffs, commit and push, rebase, branches, pull requests","u":"../guide/git.html"},{"t":"Notes","a":"Sticky notes, encrypted, in the sidebar on the right","u":"../guide/notes.html"},{"t":"Context","a":"What is known of the word at the cursor: schemas, go doc, man pages","u":"../guide/context.html"},{"t":"Activity","a":"The log of what git, the files, the connections and the terminals did","u":"../guide/activity.html"},{"t":"Settings","a":"settings.json: fonts, indentation, the prompt of the terminals","u":"../guide/settings.html"}]</script>
+<script src="../site.js?v0.28.15"></script>
+</body>
+</html>

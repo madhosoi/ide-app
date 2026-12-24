@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" data-theme="madhosoi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal · IDE</title>
+<meta name="description" content="Terminals as tabs, their keys, the short prompt, links, how they open again">
+<meta property="og:title" content="Terminal · IDE">
+<meta property="og:description" content="Terminals as tabs, their keys, the short prompt, links, how they open again">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#222222">
+<link rel="icon" type="image/png" href="../icon-64.png">
+<link rel="apple-touch-icon" href="../icon-256.png">
+<link rel="stylesheet" href="../site.css?v0.28.15">
+<script>try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to the content</a>
+
+<nav class="side" aria-label="Guide">
+	<a class="brand" href="../index.html"><img src="../icon-64.png" alt="" width="28" height="28">IDE</a>
+	<button class="goto" type="button" data-goto><span>Go to…</span><kbd>/</kbd></button>
+	<p class="folder">Getting around</p>
+	<ul class="tree">
+		<li><a href="goto.html">Goto Anything</a></li>
+		<li><a href="columns.html">Tabs and columns</a></li>
+		<li><a href="folders.html">Folders</a></li>
+		<li><a href="status-bar.html">Status bar</a></li>
+		<li><a href="keys.html">Keys</a></li>
+	</ul>
+	<p class="folder">Editing</p>
+	<ul class="tree">
+		<li><a href="editing.html">Editing</a></li>
+		<li><a href="themes.html">Themes</a></li>
+		<li><a href="markdown.html">Markdown preview</a></li>
+		<li><a href="pdf.html">PDF</a></li>
+		<li><a href="session.html">Never losing work</a></li>
+	</ul>
+	<p class="folder">Languages</p>
+	<ul class="tree">
+		<li><a href="languages.html">Language servers</a></li>
+		<li><a href="yaml.html">YAML and Kubernetes manifests</a></li>
+		<li><a href="docker.html">Compose files and Dockerfiles</a></li>
+	</ul>
+	<p class="folder">Terminals and agents</p>
+	<ul class="tree">
+		<li><a href="terminal.html" aria-current="page">Terminal</a></li>
+		<li><a href="completion.html">Suggestions and completion</a></li>
+		<li><a href="ide-command.html">The ide command</a></li>
+		<li><a href="agents.html">Coding agents</a></li>
+		<li><a href="production.html">Production</a></li>
+	</ul>
+	<p class="folder">Hosts, containers and clusters</p>
+	<ul class="tree">
+		<li><a href="remote.html">Hosts</a></li>
+		<li><a href="containers.html">Containers</a></li>
+		<li><a href="clusters.html">Clusters</a></li>
+	</ul>
+	<p class="folder">Git and the rest</p>
+	<ul class="tree">
+		<li><a href="git.html">Git</a></li>
+		<li><a href="notes.html">Notes</a></li>
+		<li><a href="context.html">Context</a></li>
+		<li><a href="activity.html">Activity</a></li>
+		<li><a href="settings.html">Settings</a></li>
+	</ul>
+</nav>
+
+<div class="tabs" role="navigation" aria-label="Site">
+	<a href="../index.html">IDE</a>
+	<a href="../guide/index.html" aria-current="page">Guide</a>
+	<button class="goto-small" type="button" data-goto>Go to…</button>
+	<a class="get" href="../index.html#download">Download</a>
+</div>
+
+<main id="main" tabindex="-1">
+<article class="prose">
+	<h1 id="terminal">Terminal</h1>
+<p><span class="shot"><video muted loop playsinline preload="none" poster="../media/terminal.webp" src="../media/terminal.mp4" width="2400" height="1440" aria-label="Commands in a terminal, ⇥ completion and a new branch"></video></span></p>
+<p>⌃<code>opens a terminal in a new tab, as a document, running the login shell in the folder open (in the home folder when the folder is on a host or in a container). There can be as many as wanted, in either column, among the documents, their tabs marked by a prompt,</code>&gt;_<code>, and by a line in purple when shown with the focus, as the files have the icon of their kind and the activity a clock in slate blue. Each is named after the folder its shell is in, as </code>IDE<code>, or </code>~<code>at home, following</code>cd<code>; on a host with ssh or in a container with docker exec or podman exec, after it and the folder there, when the shell there tells it, as </code>pi: charts`. Its shell keeps running
+while another tab is shown, and ends when the tab is closed; the tab goes
+when the shell exits. While a program runs in it, as an agent or a build,
+closing the tab tells which one and needs a second attempt.</p>
+<p>More of the terminal has pages of its own:</p>
+<ul>
+<li><a href="completion.html">Suggestions and completion</a>: the next command, in grey,
+and what ⇥ finds.</li>
+<li><a href="agents.html">Coding agents</a>: Claude Code and pi.</li>
+<li><a href="production.html">Production</a>: the tab in magenta, and what is asked first.</li>
+<li><a href="status-bar.html">Status bar</a>: what it tells of a terminal.</li>
+<li><a href="ide-command.html">The <code>ide</code> command</a>: opening files from a terminal.</li>
+</ul>
+<p>Dictation and input methods write at the cursor, also in a program that
+hides it to draw its own, as pi does.</p>
+<h2 id="keys-and-the-mouse">Keys and the mouse</h2>
+<p>While it has the focus, every key but those with ⌘ goes to the shell, but
+for those of the window: ⌃<code>opens another terminal, ⌃⌥←/→ go to the other column, and the shortcuts with ⌃⇧, as ⌃⇧A for the sidebar, ⌃⇧L for the activity or those of git, work as elsewhere. ⌘C copies the selection, ⌘V pastes, ⌘A selects all and ⌘K clears the screen. With Claude Code or pi running, and a picture in the clipboard but no text, as a screenshot copied, ⌘V types ⌃V, with which they take the picture from the clipboard themselves. Files dropped from the Finder on the window are typed in the terminal focused, their paths quoted for the shell, as Terminal does; for Claude Code or pi, a file in its folder, but a picture, as</code>@<code>and its path from there, which they read as a mention of it. Dropped elsewhere, they are opened, and a folder is added to the sidebar. Dragging selects, a double click a word and a triple one a line; with ⌥ a rectangle, and with ⇧ also while a program has asked for the mouse. Dragged past the top or the bottom, it scrolls, selecting on. With zsh, ⌘ and a triple click select the output of a command, from its prompt to the next, and ⌘⇧A that of the last one, or, scrolled back, of the first one on the screen. The wheel scrolls back through the last 30,000 lines,</code>terminal_scrollback<code>in the settings (from 1,000 to 250,000, each 1,000 some 1 MB of memory), by pixels as the editor does, a notch of a mouse wheel gliding with</code>smooth_scrolling`; or it scrolls a pager or an
+editor on the alternate screen, by lines. With zsh, ⌘↑ and ⌘↓ scroll to the
+prompt before or after, to see the output of a command from its start.</p>
+<h2 id="the-command-typed">The command typed</h2>
+<p>The command typed is edited as in Terminal and Ghostty: ⌥← and ⌥→ move by
+word, ⌘← and ⌘→ to its start and its end, ⌥⌫ deletes the word before and
+⌘⌫ up to the start, sending what the line editors of zsh and bash take for
+them. With zsh, ⌃← and ⌃→ move by word too at its prompt (other programs
+get them as they are), and an ⌥-click on the command moves the cursor
+there, across the lines it wraps over; an ⌥-drag still selects a
+rectangle.</p>
+<h2 id="opened-again-on-the-next-run">Opened again on the next run</h2>
+<p>On the next run the terminals open again, each in the folder its shell was
+in. One opened on a host with <strong>Remote: Open Shell on Host…</strong> attaches again
+to the same shell there, still running, with what runs in it: see
+<a href="remote.html">Hosts</a>; only if it is gone does it go back as follows. One that
+was on a host with ssh, or in a container with docker exec or podman exec,
+runs it again, going back to the folder it was in there when the shell of
+the host tells it (OSC 7, or a title as user@host: folder, which that of
+Debian and Raspberry Pi OS sets).</p>
+<p>One that ran Claude Code or pi goes back to its conversation: see
+<a href="agents.html#going-back-to-the-conversation">Coding agents</a>.</p>
+<p>Other programs are started again by the setting <code>resume</code>: a list of
+commands, such as <code>[&quot;k9s&quot;, &quot;npm run dev&quot;, &quot;tail -f&quot;]</code>, each matching a
+command typed as it is or followed by a space and more. A terminal running
+one as the IDE quits types it again, in the folder it was run in (as told
+by the shell integration of zsh; not one typed after a space, nor one of
+several lines). Empty, as by default, none is.</p>
+<p>A program can also say how it is to be started again, rather than being
+guessed, as terminal multiplexers let it: it prints
+<code>ESC ] 7717 ; resume ; dir=&lt;base64&gt; ; cmd=&lt;base64&gt; ; token=&lt;IDE_TERMINAL&gt; BEL</code>,
+the folder and the command line to type there, or no command for none. It
+counts while the same process runs, before what the IDE would find, and
+only with the secret the terminals have in <code>IDE_TERMINAL</code>, so that no file
+shown can make the IDE run a command. The extension of pi the context
+installs tells it at the start of each conversation and after each answer,
+<code>pi --session</code> with its file once there is one, so that two pi in the same
+folder each go back to their own.</p>
+<h2 id="how-it-is-drawn">How it is drawn</h2>
+<p>It is emulated by libghostty-vt, Ghostty's core, so what runs in it sees
+the terminal Ghostty is: colours, the alternate screen, mouse reporting,
+bracketed paste and the Kitty keyboard protocol, for agents such as Claude
+Code or opencode as much as for vim or htop. It is drawn in the font of the
+editors, or <code>terminal_font</code> and <code>terminal_font_size</code> in the settings (such
+as &quot;JetBrainsMono NF&quot;, the short name of the Nerd Font, which the IDE finds
+by, for the icons of some prompts), with Ghostty's Ayu colours, and redraws
+only the lines that change. As in Ghostty, the lines of boxes, the blocks
+and the separators of Powerline are drawn filling their cells, not taken
+from the font, so that they join those around them; the icons of Nerd
+Fonts are fitted to their cell, or to two if a space follows; and emoji are
+drawn in colour, from Apple Color Emoji.
+With zsh, the terminal marks the prompt, as Ghostty's shell integration
+does, once the user's startup files and theme (such as oh-my-posh) have set
+it: when the terminal is resized, with the window, the sidebar or the
+columns, the prompt is cleared and zsh draws it again, instead of leaving
+it wrapped at the old width. It does so through <code>ZDOTDIR</code>, which it gives back before running
+<code>.zshenv</code>, from a file it writes in <code>~/Library/Caches/IDE/zsh</code>.</p>
+<h2 id="the-prompt">The prompt</h2>
+<p>With zsh, the prompt is <code>❯</code> alone, green, or red after a command that
+failed: the folder, the branch, the environments and the rest that a
+theme such as Starship, oh-my-posh or Powerlevel10k shows are in the
+<a href="status-bar.html">status bar</a>, and each command takes one line in the scrollback
+rather than the two of many themes. It is set over the theme's at each
+prompt, from the first, so that nothing of the theme needs changing;
+<code>&quot;terminal_prompt&quot;: &quot;theme&quot;</code> in the settings keeps the theme's, for the
+terminals opened after.</p>
+<p>A theme drawn in the prompt itself, as Starship's, is not run with the
+short prompt. One that runs in the hooks of zsh, as oh-my-posh and
+Powerlevel10k do, still runs at each prompt for nothing: the shell is
+given <code>IDE_PROMPT</code>, <code>short</code> or <code>theme</code>, by which <code>~/.zshrc</code> can leave it
+out in the terminals of the IDE:</p>
+<pre><code class="language-zsh">[[ $IDE_PROMPT == short ]] || eval &quot;$(oh-my-posh init zsh)&quot;
+</code></pre>
+<p>On a host with ssh, or in a container, the prompt is that of the shell
+there.</p>
+<h2 id="links">Links</h2>
+<p>With ⌘ held, a file or a URL under the pointer is underlined, and a click
+opens it: URLs in the browser, files in the IDE, at their line and column,
+in the other column if there are two, as <code>ide</code> does. They are found as
+compilers, tests, linters and <code>grep -n</code> print them (<code>./main.go:12:3:</code>,
+<code>foo_test.go:42:</code>, <code>--&gt; src/main.rs:10:5</code>), as Python names them in a
+traceback (<code>File &quot;app.py&quot;, line 8</code>), or as plain paths with a folder or an
+extension. A path is relative to the folder of the shell; one of this Mac
+is a link only if it exists. Through ssh or docker exec, it is a file of
+that host or container, relative to the folder the shell there tells
+(OSC 7, or its title). A link a program put on its text (OSC 8) is
+found first: to a web page or an e-mail, it opens in the browser or the
+mail application, and to a file, in the IDE, at its line if it ends in
+<code>#L12</code>, on the host the terminal is in through ssh if it names another;
+other kinds of link, which could start any application, are not opened.
+The terminals set <code>FORCE_HYPERLINK=1</code>, for the programs that cannot tell
+otherwise that they may write them.</p>
+<h2 id="commands">Commands</h2>
+<p>With zsh, the terminal tells the IDE each command run, and how it ended:
+each one goes to the activity (⌃⇧L), with the folder it started in, as
+the shell tells it before the command changes it, as <code>cd</code> does, how long
+it took, and its exit status, failed if not 0. When a command ends in a
+terminal not looked at, a dot before the name of its tab tells how it
+ended, green or red, until it is shown, and the status bar says which
+command it was. One that ran for 10 seconds or more, ending while the
+window is in the background, bounces the icon in the Dock once.</p>
+
+	<div class="turn"><a rel="prev" href="docker.html"><small>Previous</small>Compose files and Dockerfiles</a><a rel="next" href="completion.html"><small>Next</small>Suggestions and completion</a>
+	</div>
+</article>
+</main>
+
+<footer class="status">
+	<span class="where" data-where>Guide</span>
+	<span class="links"><a href="https://github.com/madhosoi/ide-app/releases">v0.28.15</a><a href="https://github.com/madhosoi/ide-app/issues">Report a problem</a></span>
+	<label class="theme">Theme
+		<select data-theme-pick>
+			<option value="madhosoi">MadHosoi</option>
+			<option value="dracula">Dracula</option>
+			<option value="monokai">Monokai</option>
+			<option value="gruvbox">Gruvbox</option>
+		</select>
+	</label>
+</footer>
+
+<dialog class="palette" aria-label="Go to">
+	<input type="text" placeholder="Go to a feature or a page of the guide" aria-label="Go to" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="found">
+	<ul id="found" role="listbox"></ul>
+</dialog>
+<script>const INDEX=[{"t":"Download","a":"Get the IDE for your Mac","u":"../index.html#download"},{"t":"Agents","a":"On this site","u":"../index.html#agents"},{"t":"Hosts","a":"On this site","u":"../index.html#hosts"},{"t":"Production","a":"On this site","u":"../index.html#production"},{"t":"Kubernetes","a":"On this site","u":"../index.html#kubernetes"},{"t":"Everything else","a":"On this site","u":"../index.html#more"},{"t":"Speed","a":"On this site","u":"../index.html#speed"},{"t":"Goto Anything","a":"⌘P for files, symbols, lines and problems, ⇧⌘P for every command, and lists that learn","u":"../guide/goto.html"},{"t":"Tabs and columns","a":"The Start panel, two columns, what to open beside a file","u":"../guide/columns.html"},{"t":"Folders","a":"The sidebar, folders of the Mac, hosts and containers, the Trash","u":"../guide/folders.html"},{"t":"Status bar","a":"What it tells of a file and of a terminal, and what is clicked","u":"../guide/status-bar.html"},{"t":"Keys","a":"Every shortcut, and the macOS motions","u":"../guide/keys.html"},{"t":"Editing","a":"Several selections, growing the selection, brackets, folding, indentation","u":"../guide/editing.html"},{"t":"Themes","a":"MadHosoi, Dracula, Monokai and Gruvbox","u":"../guide/themes.html"},{"t":"Markdown preview","a":"Tables, alerts, LaTeX, images, emoji and Mermaid","u":"../guide/markdown.html"},{"t":"PDF","a":"The PDF viewer","u":"../guide/pdf.html"},{"t":"Never losing work","a":"Changes not saved, the session, files changed on disk","u":"../guide/session.html"},{"t":"Language servers","a":"Completion and problems with gopls for Go, pyright for Python, and others","u":"../guide/languages.html"},{"t":"YAML and Kubernetes manifests","a":"Problems and completion from the schemas of clusters and CRDs","u":"../guide/yaml.html"},{"t":"Compose files and Dockerfiles","a":"The schema of Compose, and the build checks of Dockerfiles","u":"../guide/docker.html"},{"t":"Terminal","a":"Terminals as tabs, their keys, the short prompt, links, how they open again","u":"../guide/terminal.html"},{"t":"Suggestions and completion","a":"The next command in grey, and what ⇥ can complete","u":"../guide/completion.html"},{"t":"The ide command","a":"Opening files from a terminal, also over ssh","u":"../guide/ide-command.html"},{"t":"Coding agents","a":"Claude Code and pi: what they do, their model and context, and what they ask the IDE","u":"../guide/agents.html"},{"t":"Production","a":"The tab in magenta, and commands asked before they run","u":"../guide/production.html"},{"t":"Hosts","a":"Files edited over ssh, and terminals that go on when the connection is lost","u":"../guide/remote.html"},{"t":"Containers","a":"Docker, Podman and development containers","u":"../guide/containers.html"},{"t":"Clusters","a":"The objects of a Kubernetes context as folders of YAML","u":"../guide/clusters.html"},{"t":"Git","a":"The gutter, diffs, commit and push, rebase, branches, pull requests","u":"../guide/git.html"},{"t":"Notes","a":"Sticky notes, encrypted, in the sidebar on the right","u":"../guide/notes.html"},{"t":"Context","a":"What is known of the word at the cursor: schemas, go doc, man pages","u":"../guide/context.html"},{"t":"Activity","a":"The log of what git, the files, the connections and the terminals did","u":"../guide/activity.html"},{"t":"Settings","a":"settings.json: fonts, indentation, the prompt of the terminals","u":"../guide/settings.html"}]</script>
+<script src="../site.js?v0.28.15"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-theme="madhosoi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status bar · IDE</title>
+<meta name="description" content="What it tells of a file and of a terminal, and what is clicked">
+<meta property="og:title" content="Status bar · IDE">
+<meta property="og:description" content="What it tells of a file and of a terminal, and what is clicked">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#222222">
+<link rel="icon" type="image/png" href="../icon-64.png">
+<link rel="apple-touch-icon" href="../icon-256.png">
+<link rel="stylesheet" href="../site.css?v0.28.15">
+<script>try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to the content</a>
+
+<nav class="side" aria-label="Guide">
+	<a class="brand" href="../index.html"><img src="../icon-64.png" alt="" width="28" height="28">IDE</a>
+	<button class="goto" type="button" data-goto><span>Go to…</span><kbd>/</kbd></button>
+	<p class="folder">Getting around</p>
+	<ul class="tree">
+		<li><a href="goto.html">Goto Anything</a></li>
+		<li><a href="columns.html">Tabs and columns</a></li>
+		<li><a href="folders.html">Folders</a></li>
+		<li><a href="status-bar.html" aria-current="page">Status bar</a></li>
+		<li><a href="keys.html">Keys</a></li>
+	</ul>
+	<p class="folder">Editing</p>
+	<ul class="tree">
+		<li><a href="editing.html">Editing</a></li>
+		<li><a href="themes.html">Themes</a></li>
+		<li><a href="markdown.html">Markdown preview</a></li>
+		<li><a href="pdf.html">PDF</a></li>
+		<li><a href="session.html">Never losing work</a></li>
+	</ul>
+	<p class="folder">Languages</p>
+	<ul class="tree">
+		<li><a href="languages.html">Language servers</a></li>
+		<li><a href="yaml.html">YAML and Kubernetes manifests</a></li>
+		<li><a href="docker.html">Compose files and Dockerfiles</a></li>
+	</ul>
+	<p class="folder">Terminals and agents</p>
+	<ul class="tree">
+		<li><a href="terminal.html">Terminal</a></li>
+		<li><a href="completion.html">Suggestions and completion</a></li>
+		<li><a href="ide-command.html">The ide command</a></li>
+		<li><a href="agents.html">Coding agents</a></li>
+		<li><a href="production.html">Production</a></li>
+	</ul>
+	<p class="folder">Hosts, containers and clusters</p>
+	<ul class="tree">
+		<li><a href="remote.html">Hosts</a></li>
+		<li><a href="containers.html">Containers</a></li>
+		<li><a href="clusters.html">Clusters</a></li>
+	</ul>
+	<p class="folder">Git and the rest</p>
+	<ul class="tree">
+		<li><a href="git.html">Git</a></li>
+		<li><a href="notes.html">Notes</a></li>
+		<li><a href="context.html">Context</a></li>
+		<li><a href="activity.html">Activity</a></li>
+		<li><a href="settings.html">Settings</a></li>
+	</ul>
+</nav>
+
+<div class="tabs" role="navigation" aria-label="Site">
+	<a href="../index.html">IDE</a>
+	<a href="../guide/index.html" aria-current="page">Guide</a>
+	<button class="goto-small" type="button" data-goto>Go to…</button>
+	<a class="get" href="../index.html#download">Download</a>
+</div>
+
+<main id="main" tabindex="-1">
+<article class="prose">
+	<h1 id="status-bar">Status bar</h1>
+<p><span class="shot"><video muted loop playsinline preload="none" poster="../media/agents.webp" src="../media/agents.mp4" width="2400" height="1440" aria-label="The status bar tells what an agent does, its model and its context"></video></span></p>
+<p><sub>The agent of the animation is a script: see <a href="agents.html">Coding agents</a>.</sub></p>
+<h2 id="with-a-file">With a file</h2>
+<p>With a file focused, the status bar tells its path, how many lines changed
+from git, who changed the line of the cursor last and when, or the problem
+of the line; in YAML, the resource and the path of the key at the cursor.
+On the right, the branch, the line and the column, what is selected, the
+indentation, the language, for a manifest the cluster its schemas are of,
+and the clock.</p>
+<h2 id="with-a-terminal">With a terminal</h2>
+<p>With a terminal focused, the status bar tells of it rather than of a
+file: the folder its shell is in, from <code>~</code>, and with zsh its environments,
+as its shell would run them there: Go when the folder is of a module, as
+<code>Go 1.27.5</code>, with the version its <code>go.mod</code> asks for when the toolchain is
+older; Node when it has a <code>package.json</code>, <code>.nvmrc</code> or <code>.node-version</code>;
+Python when it has a <code>pyproject.toml</code>, <code>requirements.txt</code>, <code>setup.py</code>,
+<code>.python-version</code> or <code>Pipfile</code>, or an environment is active, as
+<code>Python 3.12.4 (.venv)</code>, or with the name of that of conda. They are looked
+for in the folder and its parents up to its repository, or the home, and
+the versions asked of the <code>go</code>, <code>node</code> and <code>python3</code> of the shell's
+<code>PATH</code>, as nvm, mise or asdf set it, once each until they change; that of a
+virtual environment read from its <code>pyvenv.cfg</code>, nothing run, and Go asked
+with <code>GOTOOLCHAIN=local</code>, so that nothing is downloaded. Then Claude Code or pi
+running in it, or the command running, once it has run 2 seconds, with
+how long it has, as <code>▶ make perf  1 min 15 s</code>. On the right, until the
+next command starts, how the last one ended, if not well (<code>✕ 1</code>, in red),
+and how long it took, if more than 2 seconds; and with zsh, where its
+commands would go, as its shell told at the prompt: the cluster of kubectl
+and its namespace, as <code>⎈ kind-dev/default</code>, and the profile of AWS, as
+<code>AWS dev</code>, in magenta when they match <code>production_pattern</code> (see
+<a href="production.html">Production</a>). On a host with ssh, or in a container, it
+tells the host or the container and the folder there, if its shell
+tells it, and nothing of where the commands of the Mac would go. The
+branch of the folder and the clock follow, as for a file; and after the
+branch, as prompts show them, the files staged (<code>+2</code>), changed and not
+staged (<code>!3</code>), not tracked (<code>?1</code>), in conflict (<code>=1</code>), and the changes
+stashed (<code>$1</code>), in the colours of the sidebar, read again as each command
+ends.</p>
+<p>Scrolled back, with the wheel or ⌘↑, it tells instead, dimmed, the folder
+the command at the top of the screen ran in, which the <a href="terminal.html#the-prompt">short prompt</a> does
+not, and <code>↑ scrolled back</code>; at the bottom again, where the shell is. It
+knows the folders of the last 1,000 commands still in the scrollback, as
+zsh told them.</p>
+<h2 id="what-is-clicked">What is clicked</h2>
+<p>Some of it is clicked:</p>
+<ul>
+<li><strong>The folder</strong> shows it in the sidebar, if it is in one of its folders.</li>
+<li><strong>How the last command ended</strong>, when it failed, selects its output, as
+⇧⌘A does, to copy it or open it with ⇧⌘E.</li>
+<li><strong>The cluster</strong> offers the contexts of the kubeconfig of the shell, read
+from its files, the one in use first; the one chosen is run in the
+shell as <code>kubectl config use-context …</code>.</li>
+<li><strong>The profile of AWS</strong> offers those of <code>~/.aws/config</code> and
+<code>~/.aws/credentials</code>, or of <code>AWS_CONFIG_FILE</code> and
+<code>AWS_SHARED_CREDENTIALS_FILE</code>; the one chosen is run as
+<code>export AWS_PROFILE=…</code>.</li>
+</ul>
+<p>What is chosen is run only at the prompt with nothing typed: not typed
+over a line half written, nor given to a command running; the status bar
+tells the command instead, to type it. A name with a control character,
+which a line feed would make run what follows it, is not typed at all.</p>
+<h2 id="when-it-is-narrow">When it is narrow</h2>
+<p>When the status bar has not the room for all it tells, as in a narrow
+window or a column of its own, what matters least goes first rather than
+all of it being cut: for a file, the indentation and the language, then
+the selection and the cluster of a manifest, then the line and the
+column; for a terminal, the cluster and the profile of AWS and the
+environments, then how the last command ended. The file or the folder,
+and the problem of the line or the command running, are cut from their
+end instead, never left out.</p>
+<h2 id="with-a-coding-agent">With a coding agent</h2>
+<p>With Claude Code or pi running in the terminal, it also tells what they are
+doing, the model they use and how full its context is: see
+<a href="agents.html#what-they-are-doing">Coding agents</a>.</p>
+
+	<div class="turn"><a rel="prev" href="folders.html"><small>Previous</small>Folders</a><a rel="next" href="keys.html"><small>Next</small>Keys</a>
+	</div>
+</article>
+</main>
+
+<footer class="status">
+	<span class="where" data-where>Guide</span>
+	<span class="links"><a href="https://github.com/madhosoi/ide-app/releases">v0.28.15</a><a href="https://github.com/madhosoi/ide-app/issues">Report a problem</a></span>
+	<label class="theme">Theme
+		<select data-theme-pick>
+			<option value="madhosoi">MadHosoi</option>
+			<option value="dracula">Dracula</option>
+			<option value="monokai">Monokai</option>
+			<option value="gruvbox">Gruvbox</option>
+		</select>
+	</label>
+</footer>
+
+<dialog class="palette" aria-label="Go to">
+	<input type="text" placeholder="Go to a feature or a page of the guide" aria-label="Go to" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="found">
+	<ul id="found" role="listbox"></ul>
+</dialog>
+<script>const INDEX=[{"t":"Download","a":"Get the IDE for your Mac","u":"../index.html#download"},{"t":"Agents","a":"On this site","u":"../index.html#agents"},{"t":"Hosts","a":"On this site","u":"../index.html#hosts"},{"t":"Production","a":"On this site","u":"../index.html#production"},{"t":"Kubernetes","a":"On this site","u":"../index.html#kubernetes"},{"t":"Everything else","a":"On this site","u":"../index.html#more"},{"t":"Speed","a":"On this site","u":"../index.html#speed"},{"t":"Goto Anything","a":"⌘P for files, symbols, lines and problems, ⇧⌘P for every command, and lists that learn","u":"../guide/goto.html"},{"t":"Tabs and columns","a":"The Start panel, two columns, what to open beside a file","u":"../guide/columns.html"},{"t":"Folders","a":"The sidebar, folders of the Mac, hosts and containers, the Trash","u":"../guide/folders.html"},{"t":"Status bar","a":"What it tells of a file and of a terminal, and what is clicked","u":"../guide/status-bar.html"},{"t":"Keys","a":"Every shortcut, and the macOS motions","u":"../guide/keys.html"},{"t":"Editing","a":"Several selections, growing the selection, brackets, folding, indentation","u":"../guide/editing.html"},{"t":"Themes","a":"MadHosoi, Dracula, Monokai and Gruvbox","u":"../guide/themes.html"},{"t":"Markdown preview","a":"Tables, alerts, LaTeX, images, emoji and Mermaid","u":"../guide/markdown.html"},{"t":"PDF","a":"The PDF viewer","u":"../guide/pdf.html"},{"t":"Never losing work","a":"Changes not saved, the session, files changed on disk","u":"../guide/session.html"},{"t":"Language servers","a":"Completion and problems with gopls for Go, pyright for Python, and others","u":"../guide/languages.html"},{"t":"YAML and Kubernetes manifests","a":"Problems and completion from the schemas of clusters and CRDs","u":"../guide/yaml.html"},{"t":"Compose files and Dockerfiles","a":"The schema of Compose, and the build checks of Dockerfiles","u":"../guide/docker.html"},{"t":"Terminal","a":"Terminals as tabs, their keys, the short prompt, links, how they open again","u":"../guide/terminal.html"},{"t":"Suggestions and completion","a":"The next command in grey, and what ⇥ can complete","u":"../guide/completion.html"},{"t":"The ide command","a":"Opening files from a terminal, also over ssh","u":"../guide/ide-command.html"},{"t":"Coding agents","a":"Claude Code and pi: what they do, their model and context, and what they ask the IDE","u":"../guide/agents.html"},{"t":"Production","a":"The tab in magenta, and commands asked before they run","u":"../guide/production.html"},{"t":"Hosts","a":"Files edited over ssh, and terminals that go on when the connection is lost","u":"../guide/remote.html"},{"t":"Containers","a":"Docker, Podman and development containers","u":"../guide/containers.html"},{"t":"Clusters","a":"The objects of a Kubernetes context as folders of YAML","u":"../guide/clusters.html"},{"t":"Git","a":"The gutter, diffs, commit and push, rebase, branches, pull requests","u":"../guide/git.html"},{"t":"Notes","a":"Sticky notes, encrypted, in the sidebar on the right","u":"../guide/notes.html"},{"t":"Context","a":"What is known of the word at the cursor: schemas, go doc, man pages","u":"../guide/context.html"},{"t":"Activity","a":"The log of what git, the files, the connections and the terminals did","u":"../guide/activity.html"},{"t":"Settings","a":"settings.json: fonts, indentation, the prompt of the terminals","u":"../guide/settings.html"}]</script>
+<script src="../site.js?v0.28.15"></script>
+</body>
+</html>

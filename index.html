@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" data-theme="madhosoi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDE: a native editor for people who live in terminals</title>
+<meta name="description" content="Files, shells, coding agents, git and Kubernetes in one fast macOS window. On your Mac, over ssh, or inside a container.">
+<meta property="og:title" content="IDE: a native editor for people who live in terminals">
+<meta property="og:description" content="Files, shells, coding agents, git and Kubernetes in one fast macOS window. On your Mac, over ssh, or inside a container.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#222222">
+<link rel="icon" type="image/png" href="icon-64.png">
+<link rel="apple-touch-icon" href="icon-256.png">
+<link rel="stylesheet" href="site.css?v0.28.15">
+<script>try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to the content</a>
+
+<nav class="side" aria-label="On this page">
+	<a class="brand" href="index.html"><img src="icon-64.png" alt="" width="28" height="28">IDE</a>
+	<button class="goto" type="button" data-goto><span>Go to…</span><kbd>/</kbd></button>
+	<ul class="tree" data-spy>
+		<li><a href="#top">Overview</a></li>
+		<li><a href="#agents">Agents</a></li>
+		<li><a href="#hosts">Hosts</a></li>
+		<li><a href="#production">Production</a></li>
+		<li><a href="#kubernetes">Kubernetes</a></li>
+		<li><a href="#more">Everything else</a></li>
+		<li><a href="#speed">Speed</a></li>
+		<li><a href="#download">Download</a></li>
+	</ul>
+</nav>
+
+<div class="tabs" role="navigation" aria-label="Site">
+	<a href="index.html" aria-current="page">IDE</a>
+	<a href="guide/index.html">Guide</a>
+	<button class="goto-small" type="button" data-goto>Go to…</button>
+	<a class="get" href="index.html#download">Download</a>
+</div>
+
+<main id="main" tabindex="-1">
+<section id="top" class="hero" data-name="Overview">
+	<div class="say">
+		<h1>A native editor for people who live in terminals.</h1>
+		<p class="lead">IDE puts your files, shells, coding agents, git and Kubernetes in one fast macOS window. On your Mac, over ssh, or inside a container.</p>
+		<p class="act"><a class="button" href="https://github.com/madhosoi/ide-app/releases/latest/download/IDE-macos-arm64.zip">Download for Mac</a><a class="button quiet" href="guide/index.html">Read the guide</a></p>
+		<p class="note">Free. v0.28.15, for Apple Silicon and macOS 12 or later.</p>
+	</div>
+	<figure class="window">
+		<img data-hero src="media/hero-madhosoi.webp" width="2400" height="1440" alt="The IDE with a Go file on the left and Claude Code in a terminal on the right, asking to run the tests. The status bar says it is waiting." fetchpriority="high">
+	</figure>
+	<div class="swatches" role="group" aria-label="Theme">
+		<button type="button" data-set="madhosoi"><i></i>MadHosoi</button>
+		<button type="button" data-set="dracula"><i></i>Dracula</button>
+		<button type="button" data-set="monokai"><i></i>Monokai</button>
+		<button type="button" data-set="gruvbox"><i></i>Gruvbox</button>
+	</div>
+</section>
+
+<section id="agents" class="part" data-name="Agents">
+	<div class="say">
+		<h2>See when your agent is waiting for you.</h2>
+		<p>Claude Code and pi run in ordinary terminals, and the IDE follows along. The tab shows when one is working and when it needs an answer. The status bar shows the tool it is running, its model and how full its context is.</p>
+		<p>Agents can also use the IDE: read the problems in a file, show you the lines they are about to change, open a terminal. Anything that could lose work or reach beyond your Mac asks you first.</p>
+		<p><a href="guide/agents.html">Coding agents</a></p>
+	</div>
+	<figure class="shot"><video muted loop playsinline preload="none" poster="media/agents.webp" src="media/agents.mp4" width="2400" height="1440" aria-label="An agent reads a file, shows the lines it will change, edits them and asks to run the tests"></video>
+	<figcaption>The agent in this recording is a script that reports to the IDE the way Claude Code does.</figcaption></figure>
+</section>
+
+<section id="hosts" class="part" data-name="Hosts">
+	<div class="say">
+		<h2>Lose the connection, keep the shell.</h2>
+		<p>Open a folder over ssh and edit it in place, next to the files on your Mac. A shell you open on a host keeps running there when the Wi-Fi drops or you quit the IDE, and picks up where it was when you come back.</p>
+		<p>There is nothing to set up on the host. Docker, Podman and dev containers open the same way.</p>
+		<p><a href="guide/remote.html">Hosts</a> <a href="guide/containers.html">Containers</a></p>
+	</div>
+	<figure class="shot"><video muted loop playsinline preload="none" poster="media/remote.webp" src="media/remote.mp4" width="2400" height="1440" aria-label="Tests on a host go on while the connection is lost, and the terminal attaches to them again"></video></figure>
+</section>
+
+<section id="production" class="part prod" data-name="Production">
+	<div class="say">
+		<h2>Production turns magenta.</h2>
+		<p>When a terminal’s kubectl context, AWS profile or host looks like production, its tab changes colour. A command that would change or delete something there waits for you to confirm it.</p>
+		<p>Which names count as production is a setting.</p>
+		<p><a href="guide/production.html">Production</a></p>
+	</div>
+	<figure class="shot"><video muted loop playsinline preload="none" poster="media/production.webp" src="media/production.mp4" width="2400" height="1440" aria-label="kubectl reads in production, and a delete is asked first"></video>
+	<figcaption>The kubectl in this recording is a script. No cluster was harmed.</figcaption></figure>
+</section>
+
+<section id="kubernetes" class="part" data-name="Kubernetes">
+	<div class="say">
+		<h2>Catch the wrong field before you apply it.</h2>
+		<p>Manifests are checked as you type against the schemas of your own cluster and CRDs: unknown fields, wrong types, missing values. Completion comes from the same schemas.</p>
+		<p>Compose files and Dockerfiles get the same treatment. You can also browse a cluster’s objects as folders of read-only YAML.</p>
+		<p><a href="guide/yaml.html">Manifests</a> <a href="guide/docker.html">Compose and Dockerfiles</a> <a href="guide/clusters.html">Clusters</a></p>
+	</div>
+	<figure class="shot"><video muted loop playsinline preload="none" poster="media/yaml.webp" src="media/yaml.mp4" width="2400" height="1440" aria-label="Completing a Deployment, a value of the wrong type marked, and folding"></video></figure>
+</section>
+
+<section id="more" class="more" data-name="Everything else">
+	<h2>And it is a very good editor.</h2>
+	<div class="player">
+		<div class="pick" role="tablist" aria-label="Features">
+			<button role="tab" data-play="goto" data-text="Press ⌘P and type a few letters to find a file, a symbol, a line, a problem or an object in your cluster. ⇧⌘P runs any command. Both learn what you choose." data-link="goto">Goto Anything</button>
+			<button role="tab" data-play="editing" data-text="Several cursors, column selection, a selection that grows by syntax, folding, and brackets that close themselves." data-link="editing">Editing</button>
+			<button role="tab" data-play="columns" data-text="Files, terminals and previews side by side. An empty column offers what goes with the other one, like a file’s test." data-link="columns">Columns</button>
+			<button role="tab" data-play="go" data-text="Completion and errors as you type from gopls for Go, pyright for Python, or any language server you name in the settings." data-link="languages">Languages</button>
+			<button role="tab" data-play="terminal" data-text="Built on the core of Ghostty, with a short prompt, completions explained as you pick them, and the next command suggested from what you usually run." data-link="terminal">Terminal</button>
+			<button role="tab" data-play="git" data-text="Changed lines in the gutter, a diff in one key, and commit, push or a pull request in another. GitHub, GitLab and Bitbucket." data-link="git">Git</button>
+			<button role="tab" data-play="markdown" data-text="Markdown opens the way it reads, with tables, LaTeX, alerts and Mermaid diagrams." data-link="markdown">Markdown</button>
+			<button role="tab" data-play="context" data-text="What is known about the word at the cursor: its schema, its go doc or its man page, in the sidebar." data-link="context">Context</button>
+			<button role="tab" data-play="notes" data-text="Sticky notes in the sidebar, encrypted with a key kept in your Keychain." data-link="notes">Notes</button>
+		</div>
+		<figure class="shot" role="tabpanel" aria-live="polite"><video muted loop playsinline preload="none" poster="media/goto.webp" src="media/goto.mp4" width="2400" height="1440" aria-label="Goto Anything"></video></figure>
+		<p class="about"><span></span> <a href="guide/goto.html">Read more</a></p>
+	</div>
+</section>
+
+<section id="speed" class="speed" data-name="Speed">
+	<div class="say">
+		<h2>Drawn by the GPU, not a browser.</h2>
+		<p>The window is native and drawn with Metal. No Electron. A 60 Hz screen gives an app 16.7 ms to draw each frame. This is what the IDE takes.</p>
+	</div>
+	<table>
+		<thead><tr><th scope="col">What it is doing</th><th scope="col">Typical frame</th><th scope="col"><span class="sr">Share of 16.7 ms</span></th></tr></thead>
+		<tbody>
+			<tr><th scope="row">Printing 300,000 lines in a terminal</th><td>0.42 ms</td><td><i style="--v:.025"></i></td></tr>
+			<tr><th scope="row">Typing in a 3.5 MB YAML file</th><td>0.71 ms</td><td><i style="--v:.043"></i></td></tr>
+			<tr><th scope="row">Typing in a 33,000-line Go file</th><td>0.83 ms</td><td><i style="--v:.05"></i></td></tr>
+			<tr><th scope="row">Scrolling that Go file, 40 lines a frame</th><td>3.18 ms</td><td><i style="--v:.19"></i></td></tr>
+			<tr><th scope="row">Scrolling two files side by side</th><td>3.23 ms</td><td><i style="--v:.193"></i></td></tr>
+		</tbody>
+	</table>
+	<p class="note">Median frame, drawn off screen at Retina scale on an Apple M4 Max. Version 0.28.0, 23 December 2026.</p>
+</section>
+
+<section id="download" class="get-it" data-name="Download">
+	<img src="icon-256.png" alt="" width="112" height="112">
+	<div>
+		<h2>Get the IDE</h2>
+		<p class="act"><a class="button" href="https://github.com/madhosoi/ide-app/releases/latest/download/IDE-macos-arm64.zip">Download for Mac</a></p>
+		<p class="note">Free. v0.28.15, for Apple Silicon and macOS 12 or later.</p>
+		<ol>
+			<li>Unzip it and move IDE to your Applications folder.</li>
+			<li>Open it. macOS will say it can’t check the app, because it isn’t notarized by Apple.</li>
+			<li>Go to System Settings, Privacy &amp; Security, and choose Open Anyway. You only do this once.</li>
+		</ol>
+		<p>Prefer the terminal? This does the same as step 3:</p>
+		<pre><code>xattr -dr com.apple.quarantine /Applications/IDE.app</code></pre>
+		<h3>What it sends</h3>
+		<p>Nothing leaves your Mac except what you send to your own hosts, clusters and Git servers, and requests for the web images in a Markdown preview. What it learns from you stays on the Mac.</p>
+		<p><a href="https://github.com/madhosoi/ide-app/releases">All versions and checksums</a></p>
+	</div>
+</section>
+
+</main>
+
+<footer class="status">
+	<span class="where" data-where>Overview</span>
+	<span class="links"><a href="https://github.com/madhosoi/ide-app/releases">v0.28.15</a><a href="https://github.com/madhosoi/ide-app/issues">Report a problem</a></span>
+	<label class="theme">Theme
+		<select data-theme-pick>
+			<option value="madhosoi">MadHosoi</option>
+			<option value="dracula">Dracula</option>
+			<option value="monokai">Monokai</option>
+			<option value="gruvbox">Gruvbox</option>
+		</select>
+	</label>
+</footer>
+
+<dialog class="palette" aria-label="Go to">
+	<input type="text" placeholder="Go to a feature or a page of the guide" aria-label="Go to" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="found">
+	<ul id="found" role="listbox"></ul>
+</dialog>
+<script>const INDEX=[{"t":"Download","a":"Get the IDE for your Mac","u":"index.html#download"},{"t":"Agents","a":"On this site","u":"index.html#agents"},{"t":"Hosts","a":"On this site","u":"index.html#hosts"},{"t":"Production","a":"On this site","u":"index.html#production"},{"t":"Kubernetes","a":"On this site","u":"index.html#kubernetes"},{"t":"Everything else","a":"On this site","u":"index.html#more"},{"t":"Speed","a":"On this site","u":"index.html#speed"},{"t":"Goto Anything","a":"⌘P for files, symbols, lines and problems, ⇧⌘P for every command, and lists that learn","u":"guide/goto.html"},{"t":"Tabs and columns","a":"The Start panel, two columns, what to open beside a file","u":"guide/columns.html"},{"t":"Folders","a":"The sidebar, folders of the Mac, hosts and containers, the Trash","u":"guide/folders.html"},{"t":"Status bar","a":"What it tells of a file and of a terminal, and what is clicked","u":"guide/status-bar.html"},{"t":"Keys","a":"Every shortcut, and the macOS motions","u":"guide/keys.html"},{"t":"Editing","a":"Several selections, growing the selection, brackets, folding, indentation","u":"guide/editing.html"},{"t":"Themes","a":"MadHosoi, Dracula, Monokai and Gruvbox","u":"guide/themes.html"},{"t":"Markdown preview","a":"Tables, alerts, LaTeX, images, emoji and Mermaid","u":"guide/markdown.html"},{"t":"PDF","a":"The PDF viewer","u":"guide/pdf.html"},{"t":"Never losing work","a":"Changes not saved, the session, files changed on disk","u":"guide/session.html"},{"t":"Language servers","a":"Completion and problems with gopls for Go, pyright for Python, and others","u":"guide/languages.html"},{"t":"YAML and Kubernetes manifests","a":"Problems and completion from the schemas of clusters and CRDs","u":"guide/yaml.html"},{"t":"Compose files and Dockerfiles","a":"The schema of Compose, and the build checks of Dockerfiles","u":"guide/docker.html"},{"t":"Terminal","a":"Terminals as tabs, their keys, the short prompt, links, how they open again","u":"guide/terminal.html"},{"t":"Suggestions and completion","a":"The next command in grey, and what ⇥ can complete","u":"guide/completion.html"},{"t":"The ide command","a":"Opening files from a terminal, also over ssh","u":"guide/ide-command.html"},{"t":"Coding agents","a":"Claude Code and pi: what they do, their model and context, and what they ask the IDE","u":"guide/agents.html"},{"t":"Production","a":"The tab in magenta, and commands asked before they run","u":"guide/production.html"},{"t":"Hosts","a":"Files edited over ssh, and terminals that go on when the connection is lost","u":"guide/remote.html"},{"t":"Containers","a":"Docker, Podman and development containers","u":"guide/containers.html"},{"t":"Clusters","a":"The objects of a Kubernetes context as folders of YAML","u":"guide/clusters.html"},{"t":"Git","a":"The gutter, diffs, commit and push, rebase, branches, pull requests","u":"guide/git.html"},{"t":"Notes","a":"Sticky notes, encrypted, in the sidebar on the right","u":"guide/notes.html"},{"t":"Context","a":"What is known of the word at the cursor: schemas, go doc, man pages","u":"guide/context.html"},{"t":"Activity","a":"The log of what git, the files, the connections and the terminals did","u":"guide/activity.html"},{"t":"Settings","a":"settings.json: fonts, indentation, the prompt of the terminals","u":"guide/settings.html"}]</script>
+<script src="site.js?v0.28.15"></script>
+</body>
+</html>

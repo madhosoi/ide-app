@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-theme="madhosoi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compose files and Dockerfiles · IDE</title>
+<meta name="description" content="The schema of Compose, and the build checks of Dockerfiles">
+<meta property="og:title" content="Compose files and Dockerfiles · IDE">
+<meta property="og:description" content="The schema of Compose, and the build checks of Dockerfiles">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#222222">
+<link rel="icon" type="image/png" href="../icon-64.png">
+<link rel="apple-touch-icon" href="../icon-256.png">
+<link rel="stylesheet" href="../site.css?v0.28.15">
+<script>try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to the content</a>
+
+<nav class="side" aria-label="Guide">
+	<a class="brand" href="../index.html"><img src="../icon-64.png" alt="" width="28" height="28">IDE</a>
+	<button class="goto" type="button" data-goto><span>Go to…</span><kbd>/</kbd></button>
+	<p class="folder">Getting around</p>
+	<ul class="tree">
+		<li><a href="goto.html">Goto Anything</a></li>
+		<li><a href="columns.html">Tabs and columns</a></li>
+		<li><a href="folders.html">Folders</a></li>
+		<li><a href="status-bar.html">Status bar</a></li>
+		<li><a href="keys.html">Keys</a></li>
+	</ul>
+	<p class="folder">Editing</p>
+	<ul class="tree">
+		<li><a href="editing.html">Editing</a></li>
+		<li><a href="themes.html">Themes</a></li>
+		<li><a href="markdown.html">Markdown preview</a></li>
+		<li><a href="pdf.html">PDF</a></li>
+		<li><a href="session.html">Never losing work</a></li>
+	</ul>
+	<p class="folder">Languages</p>
+	<ul class="tree">
+		<li><a href="languages.html">Language servers</a></li>
+		<li><a href="yaml.html">YAML and Kubernetes manifests</a></li>
+		<li><a href="docker.html" aria-current="page">Compose files and Dockerfiles</a></li>
+	</ul>
+	<p class="folder">Terminals and agents</p>
+	<ul class="tree">
+		<li><a href="terminal.html">Terminal</a></li>
+		<li><a href="completion.html">Suggestions and completion</a></li>
+		<li><a href="ide-command.html">The ide command</a></li>
+		<li><a href="agents.html">Coding agents</a></li>
+		<li><a href="production.html">Production</a></li>
+	</ul>
+	<p class="folder">Hosts, containers and clusters</p>
+	<ul class="tree">
+		<li><a href="remote.html">Hosts</a></li>
+		<li><a href="containers.html">Containers</a></li>
+		<li><a href="clusters.html">Clusters</a></li>
+	</ul>
+	<p class="folder">Git and the rest</p>
+	<ul class="tree">
+		<li><a href="git.html">Git</a></li>
+		<li><a href="notes.html">Notes</a></li>
+		<li><a href="context.html">Context</a></li>
+		<li><a href="activity.html">Activity</a></li>
+		<li><a href="settings.html">Settings</a></li>
+	</ul>
+</nav>
+
+<div class="tabs" role="navigation" aria-label="Site">
+	<a href="../index.html">IDE</a>
+	<a href="../guide/index.html" aria-current="page">Guide</a>
+	<button class="goto-small" type="button" data-goto>Go to…</button>
+	<a class="get" href="../index.html#download">Download</a>
+</div>
+
+<main id="main" tabindex="-1">
+<article class="prose">
+	<h1 id="compose-files-and-dockerfiles">Compose files and Dockerfiles</h1>
+<p><span class="shot"><video muted loop playsinline preload="none" poster="../media/docker.webp" src="../media/docker.mp4" width="2400" height="1440" aria-label="Completing a service of Compose and a stage of a Dockerfile, with what is wrong marked"></video></span></p>
+<h2 id="compose-files">Compose files</h2>
+<p>Files named as Docker Compose looks for them, <code>compose.yaml</code> and
+<code>docker-compose.yml</code>, and those that add to them, as
+<code>compose.override.yaml</code> or <code>docker-compose.prod.yml</code>, are read as files of
+Compose rather than as resources of Kubernetes: no cluster is asked for
+anything.</p>
+<p>They are checked as they are typed against the schema of the Compose
+Specification, which the IDE carries, with the validator docker compose
+checks them with (santhosh-tekuri/jsonschema): keys that do not exist
+(with the one meant, if one is a letter away), values of the wrong type,
+as <code>ports: 80</code> for a list (<code>got number, want array</code>), values not among
+those allowed, as a <code>condition</code> of <code>depends_on</code>, and keys required but
+missing, marked as the problems of other YAML are (F8 goes to the next).
+A key with no value is null, which Compose takes for few of them:
+<code>privileged:</code> is <code>got null, want boolean or string</code>, as <code>docker compose config</code> says. Values with variables, as <code>${TAG:-latest}</code>, are taken for
+any value, as Compose checks them once replaced, with what the IDE does
+not know. Keys starting with <code>x-</code>, anchors and <code>&lt;&lt;</code> merges are taken too.</p>
+<p>What the services use must be defined in the file: the services of
+<code>depends_on</code>, <code>links</code>, <code>volumes_from</code>, <code>extends</code> and <code>network_mode: service:db</code>, the networks of <code>networks</code>, the volumes named in <code>volumes</code> (as
+<code>data:/var/lib/data</code>, not a path of the Mac), and the secrets and the
+configs. One that is not is marked, as <code>service &quot;web&quot; depends on undefined service &quot;cache&quot;</code>. This is checked in <code>compose.yaml</code> and
+<code>docker-compose.yml</code> only, which hold a project by themselves, not in the
+files that add to another, and not in a file that includes others, whose
+definitions are not read.</p>
+<p>As in Kubernetes manifests, a list under the cursor offers the keys the
+schema allows there and that are not written yet, with their types and
+what they are for, and after <code>key: </code> the values to choose from, as
+<code>restart:</code> or <code>privileged:</code>. The context, on the right, says what the key at
+the cursor is (see <a href="context.html">Context</a>).</p>
+<p>⌘R lists the services, networks, volumes, secrets and configs, as <code>service web</code>, and the other keys at the top.</p>
+<h2 id="dockerfiles">Dockerfiles</h2>
+<p><code>Dockerfile</code>, <code>Containerfile</code>, those with a suffix, as <code>Dockerfile.dev</code>, and
+those ending in <code>.dockerfile</code> are checked as they are typed by BuildKit
+itself, its parser and its linter run in the IDE, as <code>docker build --check</code> runs them, for linux on the architecture of the Mac: the same
+checks, at the same lines, in the same words, named as it names them (see
+<a href="https://docs.docker.com/reference/build-checks/">Build checks</a>), as
+StageNameCasing for <code>AS Build</code>, JSONArgsRecommended for <code>CMD app</code>,
+SecretsUsedInArgOrEnv for <code>ARG API_TOKEN</code> or UndefinedVar for
+<code>$NODE_VERISON</code>. They are warnings, marked in amber: the image still
+builds. In red, errors, what keeps it from being built at all, as BuildKit
+tells them: an unknown instruction, as <code>FRM x</code> (with the one meant), no
+<code>FROM</code>, <code>FROM</code> with other than an image, or an image, <code>AS</code> and a name, a
+<code>COPY</code> without where to, or a <code>FROM</code> whose variables make no image name.</p>
+<p>The checks that read the base image, UndefinedVar and WorkdirRelativePath,
+need its configuration, its environment and its working folder, as
+<code>docker build</code> reads them: the IDE fetches it in the background from the
+registry, without credentials, as public images allow, or else from the
+images docker has, as private ones or those built on the Mac, and keeps
+it in <code>~/Library/Caches/IDE/images</code> a week. Until it is known, those two
+checks are not run, rather than tell of <code>$HOME</code> or <code>$GOPATH</code>, which the
+image may set. CopyIgnoredFile, which needs the context of the build, is
+not run. <code># check=skip=StageNameCasing</code> at the top of the file skips a
+check, as for BuildKit, <code># check=skip=all</code> all of them, and <code># check=error=true</code>
+makes them errors of the build, still marked as warnings.</p>
+<p>A list under the cursor offers what can be written there, with what each
+is for, as in YAML: the instructions as the first letter of a line is
+typed, in its case; the flags of the instruction after <code>--</code>, as <code>--mount=</code>
+or <code>--from=</code>; after <code>--mount=</code>, its type, then the options of that type
+not written yet, as <code>target=</code> and <code>sharing=</code> of a cache, and the values of
+some; the stages after <code>--from=</code> and <code>FROM</code>, and <code>AS</code> after the image; the
+values of <code>--network=</code> and <code>--platform=</code>; <code>CMD</code> and <code>NONE</code> after
+<code>HEALTHCHECK</code>, and the signals after <code>STOPSIGNAL</code>. After <code>$</code> or <code>${</code> come
+the arguments and the variables of the stage, with their values, and in
+<code>FROM</code> the arguments before it and those BuildKit defines, as
+<code>TARGETARCH</code>. ⌘I asks for the list anywhere, and narrows it to what is
+typed.</p>
+
+	<div class="turn"><a rel="prev" href="yaml.html"><small>Previous</small>YAML and Kubernetes manifests</a><a rel="next" href="terminal.html"><small>Next</small>Terminal</a>
+	</div>
+</article>
+</main>
+
+<footer class="status">
+	<span class="where" data-where>Guide</span>
+	<span class="links"><a href="https://github.com/madhosoi/ide-app/releases">v0.28.15</a><a href="https://github.com/madhosoi/ide-app/issues">Report a problem</a></span>
+	<label class="theme">Theme
+		<select data-theme-pick>
+			<option value="madhosoi">MadHosoi</option>
+			<option value="dracula">Dracula</option>
+			<option value="monokai">Monokai</option>
+			<option value="gruvbox">Gruvbox</option>
+		</select>
+	</label>
+</footer>
+
+<dialog class="palette" aria-label="Go to">
+	<input type="text" placeholder="Go to a feature or a page of the guide" aria-label="Go to" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="found">
+	<ul id="found" role="listbox"></ul>
+</dialog>
+<script>const INDEX=[{"t":"Download","a":"Get the IDE for your Mac","u":"../index.html#download"},{"t":"Agents","a":"On this site","u":"../index.html#agents"},{"t":"Hosts","a":"On this site","u":"../index.html#hosts"},{"t":"Production","a":"On this site","u":"../index.html#production"},{"t":"Kubernetes","a":"On this site","u":"../index.html#kubernetes"},{"t":"Everything else","a":"On this site","u":"../index.html#more"},{"t":"Speed","a":"On this site","u":"../index.html#speed"},{"t":"Goto Anything","a":"⌘P for files, symbols, lines and problems, ⇧⌘P for every command, and lists that learn","u":"../guide/goto.html"},{"t":"Tabs and columns","a":"The Start panel, two columns, what to open beside a file","u":"../guide/columns.html"},{"t":"Folders","a":"The sidebar, folders of the Mac, hosts and containers, the Trash","u":"../guide/folders.html"},{"t":"Status bar","a":"What it tells of a file and of a terminal, and what is clicked","u":"../guide/status-bar.html"},{"t":"Keys","a":"Every shortcut, and the macOS motions","u":"../guide/keys.html"},{"t":"Editing","a":"Several selections, growing the selection, brackets, folding, indentation","u":"../guide/editing.html"},{"t":"Themes","a":"MadHosoi, Dracula, Monokai and Gruvbox","u":"../guide/themes.html"},{"t":"Markdown preview","a":"Tables, alerts, LaTeX, images, emoji and Mermaid","u":"../guide/markdown.html"},{"t":"PDF","a":"The PDF viewer","u":"../guide/pdf.html"},{"t":"Never losing work","a":"Changes not saved, the session, files changed on disk","u":"../guide/session.html"},{"t":"Language servers","a":"Completion and problems with gopls for Go, pyright for Python, and others","u":"../guide/languages.html"},{"t":"YAML and Kubernetes manifests","a":"Problems and completion from the schemas of clusters and CRDs","u":"../guide/yaml.html"},{"t":"Compose files and Dockerfiles","a":"The schema of Compose, and the build checks of Dockerfiles","u":"../guide/docker.html"},{"t":"Terminal","a":"Terminals as tabs, their keys, the short prompt, links, how they open again","u":"../guide/terminal.html"},{"t":"Suggestions and completion","a":"The next command in grey, and what ⇥ can complete","u":"../guide/completion.html"},{"t":"The ide command","a":"Opening files from a terminal, also over ssh","u":"../guide/ide-command.html"},{"t":"Coding agents","a":"Claude Code and pi: what they do, their model and context, and what they ask the IDE","u":"../guide/agents.html"},{"t":"Production","a":"The tab in magenta, and commands asked before they run","u":"../guide/production.html"},{"t":"Hosts","a":"Files edited over ssh, and terminals that go on when the connection is lost","u":"../guide/remote.html"},{"t":"Containers","a":"Docker, Podman and development containers","u":"../guide/containers.html"},{"t":"Clusters","a":"The objects of a Kubernetes context as folders of YAML","u":"../guide/clusters.html"},{"t":"Git","a":"The gutter, diffs, commit and push, rebase, branches, pull requests","u":"../guide/git.html"},{"t":"Notes","a":"Sticky notes, encrypted, in the sidebar on the right","u":"../guide/notes.html"},{"t":"Context","a":"What is known of the word at the cursor: schemas, go doc, man pages","u":"../guide/context.html"},{"t":"Activity","a":"The log of what git, the files, the connections and the terminals did","u":"../guide/activity.html"},{"t":"Settings","a":"settings.json: fonts, indentation, the prompt of the terminals","u":"../guide/settings.html"}]</script>
+<script src="../site.js?v0.28.15"></script>
+</body>
+</html>

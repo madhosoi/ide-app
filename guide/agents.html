@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" data-theme="madhosoi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding agents · IDE</title>
+<meta name="description" content="Claude Code and pi: what they do, their model and context, and what they ask the IDE">
+<meta property="og:title" content="Coding agents · IDE">
+<meta property="og:description" content="Claude Code and pi: what they do, their model and context, and what they ask the IDE">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#222222">
+<link rel="icon" type="image/png" href="../icon-64.png">
+<link rel="apple-touch-icon" href="../icon-256.png">
+<link rel="stylesheet" href="../site.css?v0.28.15">
+<script>try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to the content</a>
+
+<nav class="side" aria-label="Guide">
+	<a class="brand" href="../index.html"><img src="../icon-64.png" alt="" width="28" height="28">IDE</a>
+	<button class="goto" type="button" data-goto><span>Go to…</span><kbd>/</kbd></button>
+	<p class="folder">Getting around</p>
+	<ul class="tree">
+		<li><a href="goto.html">Goto Anything</a></li>
+		<li><a href="columns.html">Tabs and columns</a></li>
+		<li><a href="folders.html">Folders</a></li>
+		<li><a href="status-bar.html">Status bar</a></li>
+		<li><a href="keys.html">Keys</a></li>
+	</ul>
+	<p class="folder">Editing</p>
+	<ul class="tree">
+		<li><a href="editing.html">Editing</a></li>
+		<li><a href="themes.html">Themes</a></li>
+		<li><a href="markdown.html">Markdown preview</a></li>
+		<li><a href="pdf.html">PDF</a></li>
+		<li><a href="session.html">Never losing work</a></li>
+	</ul>
+	<p class="folder">Languages</p>
+	<ul class="tree">
+		<li><a href="languages.html">Language servers</a></li>
+		<li><a href="yaml.html">YAML and Kubernetes manifests</a></li>
+		<li><a href="docker.html">Compose files and Dockerfiles</a></li>
+	</ul>
+	<p class="folder">Terminals and agents</p>
+	<ul class="tree">
+		<li><a href="terminal.html">Terminal</a></li>
+		<li><a href="completion.html">Suggestions and completion</a></li>
+		<li><a href="ide-command.html">The ide command</a></li>
+		<li><a href="agents.html" aria-current="page">Coding agents</a></li>
+		<li><a href="production.html">Production</a></li>
+	</ul>
+	<p class="folder">Hosts, containers and clusters</p>
+	<ul class="tree">
+		<li><a href="remote.html">Hosts</a></li>
+		<li><a href="containers.html">Containers</a></li>
+		<li><a href="clusters.html">Clusters</a></li>
+	</ul>
+	<p class="folder">Git and the rest</p>
+	<ul class="tree">
+		<li><a href="git.html">Git</a></li>
+		<li><a href="notes.html">Notes</a></li>
+		<li><a href="context.html">Context</a></li>
+		<li><a href="activity.html">Activity</a></li>
+		<li><a href="settings.html">Settings</a></li>
+	</ul>
+</nav>
+
+<div class="tabs" role="navigation" aria-label="Site">
+	<a href="../index.html">IDE</a>
+	<a href="../guide/index.html" aria-current="page">Guide</a>
+	<button class="goto-small" type="button" data-goto>Go to…</button>
+	<a class="get" href="../index.html#download">Download</a>
+</div>
+
+<main id="main" tabindex="-1">
+<article class="prose">
+	<h1 id="coding-agents">Coding agents</h1>
+<p>Claude Code and pi run in the terminals of the IDE as they do in any other,
+and the IDE knows them: it tells what they are doing, goes back to their conversation on the next run,
+and lets them see and use what you have open, asking you first for what is
+risky.</p>
+<p><span class="shot"><video muted loop playsinline preload="none" poster="../media/agents.webp" src="../media/agents.mp4" width="2400" height="1440" aria-label="An agent reads the cart, shows the lines it will change, edits them, asks to run the tests, is done, and compacts its context"></video></span></p>
+<p><sub>The agent of the animation is a script, run as <code>claude</code>, that tells the IDE what it does as the hooks of Claude Code do, and calls the MCP server of the IDE to show the file.</sub></p>
+<h2 id="in-their-tab">In their tab</h2>
+<p>While a terminal runs Claude Code its icon is an orange ✳, and while it runs pi a
+cyan π, the line of the tab of the same colour (but magenta in production),
+on the Mac, on a host or in a container: there by the title they set, ✳ for
+Claude Code (unless told not to set it) and π - for pi, while on the
+alternate screen it draws on.</p>
+<h2 id="what-they-are-doing">What they are doing</h2>
+<p>With the hooks of the IDE installed for Claude Code, and its extension
+for pi (the link in the context of a terminal running one; see
+<a href="#installing-it">below</a>), they tell the IDE what they are doing, and their
+tab and the status bar show it:</p>
+<ul>
+<li><strong>Working:</strong> its ✳ or its π turns in its tab, while the window is
+focused, and the status bar tells for how long, as
+<code>✳ Claude Code · working · 40 s</code>, or the tool it runs and what it was
+given, as <code>✳ Claude Code · Bash: go test ./... · 8 s</code>. pi also tells
+when it thinks and when it writes, as <code>π pi · thinking · 12 s</code>.</li>
+<li><strong>Waiting for you,</strong> to allow a tool or to answer a question, or for pi
+a prompt of one of its extensions: a yellow
+dot before the name of its tab, until it is answered, and the status
+bar in yellow, as <code>✳ Claude Code · allow Bash?</code>. It is answered once
+something is typed in the terminal.</li>
+<li><strong>Done:</strong> the status bar tells how long the turn took, as
+<code>✳ Claude Code · done in 2 min 10 s</code>, or <code>failed</code> in red; ended in a tab
+not looked at, the green or red dot of a command.</li>
+</ul>
+<p>When it starts waiting for you, or ends a turn of 10 seconds or more,
+while the window is in the background, a notification tells it, as
+<code>✳ Claude Code asks to allow Bash</code>, <code>in ide</code>, and its icon bounces in the
+Dock once; the tool is told, not what it was given, which may hold a
+secret. With the window in front and another tab shown, the status bar
+tells it instead; with its own tab shown, nothing does.</p>
+<p>The icon of the IDE in the Dock counts the agents waiting for you.</p>
+<h3 id="its-model-and-its-context">Its model and its context</h3>
+<p>On the right of the status bar, before the branch, they also tell the
+model they use, with its effort for Claude Code or its thinking level for
+pi, as <code>Opus 5.5 · high</code>, and how much of the context of the model the
+conversation takes: a gauge and its percent of the whole window, as
+<code>42%</code>, in yellow from 85% and in red from 95%. The model goes first when
+the bar is narrow, the gauge last. Claude Code tells the model and the
+size of its window to its hooks, and what the conversation takes is read
+from the end of its file after each answer; pi's extension asks pi.</p>
+<ul>
+<li><strong>Nearly full:</strong> at 90%, with the window in the background, a
+notification tells it, as <code>✳ Claude Code: context 91% full</code>, for you to
+compact it or start anew at a good point; with another tab shown, the
+status bar tells it. Told once, again only after it fell under 80%.</li>
+<li><strong>Compacting:</strong> the status bar tells it, as
+<code>✳ Claude Code · compacting · 12 s</code>, then for 5 minutes what it was
+before, as <code>compacted from 92%</code>, beside the gauge of what it is now; or
+<code>compaction failed</code> in red. It is told as the turns are: a notification
+with the window in the background, as <code>✳ Claude Code compacted its context</code>, <code>from 92% to 15%, in ide</code>.</li>
+</ul>
+<p>Claude Code's percent is of the whole window, not of the point where it
+compacts by itself, which is a little before.</p>
+<p>Without the hooks, as for one started before they were installed, or on
+a host or in a container, less is told, from what the terminal shows:
+Claude Code working while its title has its spinner, done once it has
+its ✳; and any agent waiting for you when it rings the bell or asks the
+terminal for a notification (OSC 9 or 777), to allow a tool if the
+notification says so, until something is typed in it. There is then no
+tool, nor thinking, and the time of a turn is from when the title
+changed.</p>
+<h2 id="asking-the-ide">Asking the IDE</h2>
+<p>Claude Code and pi run in a terminal of the IDE can ask it, with MCP,
+what you have open: the folders of the sidebar, the tabs, which file has
+changes not saved, the file you work on, the line of its cursor and what
+is selected, and which terminal is theirs; and run the commands of the
+palette, but those only you run: the settings, the palette itself and the
+dialogs of macOS. A command that asks, ending in &quot;…&quot;, is given its
+answers, typed in its prompt as you would, a choice by its first words:
+Find and Replace… <code>two</code> and <code>deux</code> replaces every <code>two</code> of the file. What
+it asks beyond them, as File: Delete… asking to move to the Trash, or
+deleting for good what the Trash cannot take, is left open for you to
+answer. A
+command that can lose work or reach beyond the Mac, as Git: Pull, a rebase,
+opening a shell in a pod, committing and pushing, switching branch,
+discarding, connecting to a host, closing a file not saved or a
+terminal where a program runs, writing a file outside the folders of the
+sidebar, or opening another folder there, is asked first in the palette, as <code>✳ Claude Code asks to run Git: Pull on main.go</code>: deny, allow once, or allow it for this run of
+the agent; not answered in a minute, it is denied. While you answer
+something else in the palette, it waits. Each terminal has a socket of
+its own for it, named in <code>IDE_MCP</code>, which only <code>ide --mcp</code> started in it
+reaches, with the secret of the terminal.</p>
+<p>You need not name the tool or the command: ask for what you want, as
+&quot;split the editor&quot; or &quot;what does my other terminal show?&quot;. The agent is
+told that it runs in the IDE, to look for how with <code>find_tools</code> before
+asking you, and to see for itself what &quot;this file&quot; is. pi is told so by
+the extension of the IDE, which an earlier version of the IDE installed
+without it: the link in the context of its terminal installs it again.</p>
+<p>The link in the context of a terminal running one installs it, with
+the hooks (see <a href="#installing-it">below</a>), as the server <code>ide-app</code> (not
+<code>ide</code>, a name Claude Code keeps for other editors) of each; an agent
+started after it has it. Installed by hand, it is, for Claude Code in the
+<code>mcpServers</code> of <code>~/.claude.json</code>, and for pi in <code>~/.pi/agent/mcp.json</code>
+with <code>&quot;exposure&quot;: &quot;direct&quot;</code> besides:</p>
+<pre><code class="language-json">&quot;ide-app&quot;: {
+  &quot;command&quot;: &quot;/Users/&lt;you&gt;/Library/Caches/IDE/bin/ide&quot;,
+  &quot;args&quot;: [&quot;--mcp&quot;],
+  &quot;env&quot;: { &quot;IDE_MCP&quot;: &quot;${IDE_MCP}&quot;, &quot;IDE_TERMINAL&quot;: &quot;${IDE_TERMINAL}&quot; }
+}
+</code></pre>
+<p>Besides, the agent can read what the IDE knows: the problems the
+languages find in the open files, the state of git of a repository, and
+the text of an open file with its changes not saved; the terminals, what
+runs in each and what they show; and open a terminal, type a command in
+one whose shell waits at its prompt, show you a file at some lines
+selected with a note in the status bar, show the changes of a file, tell
+the status bar a line, or notify you with the IDE in the background.
+Typing a command in a terminal, or opening one with a command, is asked
+first, as <code>✳ Claude Code asks to run &quot;go test ./...&quot; in server</code>, telling
+what it reaches, as a cluster; an agent never types in its own terminal.
+Each call of an agent is in the activity panel (View: Show Activity),
+with what it gave and how it ended, and what changed something is told
+in the status bar, as <code>✳ Claude Code opened main.go:12</code>. With the window
+minimized, the agents are still answered.</p>
+<p>Started outside a terminal of the IDE, or in one opened before it was
+updated, the server gives no tools and says why.</p>
+<p><span class="shot"><video muted loop playsinline preload="none" poster="../media/agents-ask.webp" src="../media/agents-ask.mp4" width="2400" height="1440" aria-label="An agent asks to run the tests in a terminal of the user, who allows it once"></video></span></p>
+<p><sub>The agent of the animation is a script; the question and the terminal are those of the IDE.</sub></p>
+<h2 id="told-what-file-is-open">Told what file is open</h2>
+<p>An agent run in a terminal can be told, with each prompt, what file is open
+in the IDE: the one focused, or the one last focused while a terminal is,
+the line of its cursor, and what is selected (up to 200 lines), in a block
+of code. The IDE writes it to <code>~/Library/Caches/IDE/focus/&lt;pid&gt;.md</code> once the
+cursor stops, for files of this Mac only, removes it as it quits, and names
+it in the terminals as <code>IDE_FOCUS</code>.</p>
+<h2 id="installing-it">Installing it</h2>
+<p>&quot;Tell it what file is open, and let it tell and ask the IDE&quot;, in the context
+of a terminal running Claude Code or pi, installs what reads it: a hook of
+<code>UserPromptSubmit</code> in <code>~/.claude/settings.json</code> (kept as it was in
+<code>settings.json.ide-backup</code>), which prints the file, and Claude Code adds
+what a hook prints to the prompt; and the extension
+<code>~/.pi/agent/extensions/ide-focus.ts</code>, which adds it to each prompt as a
+message the model reads but pi does not show, and tells the IDE the
+conversation to go back to on the next run, and what pi is doing, in the
+same file of the terminal as Claude Code's hooks (see
+<a href="#what-they-are-doing">above</a>).</p>
+<p>For Claude Code it installs, with it, hooks that tell the IDE what Claude
+Code is doing: working, running a tool, waiting for you, done. Each runs
+<code>&quot;$IDE_BIN/ide&quot; --agent-state claude</code>, which adds a line to a file of the
+terminal, <code>IDE_AGENT_STATE</code>, in a private folder of the user's temporary
+files, named at random, removed as the terminal closes; what is read of it
+is only shown, never run. They also tell the model, its context and its
+compactions, with the hooks of <code>SessionStart</code>, <code>PreCompact</code> and
+<code>PostCompact</code>; at an answer, the hook reads the end of the file of the
+conversation for what the context takes. Settings without one of these
+hooks, as an earlier IDE installed, are offered the link again, which adds
+the rest.</p>
+<p>For both it installs the server of MCP of the IDE, <code>ide-app</code>, through which
+they ask the IDE what is open (see <a href="#asking-the-ide">above</a>): for Claude
+Code with <code>claude mcp add-json --scope user</code>, in <code>~/.claude.json</code>, or
+written there if <code>claude</code> is not found; for pi in <code>~/.pi/agent/mcp.json</code>,
+kept as it was in <code>mcp.json.ide-backup</code>. One not as this IDE writes it, as
+of an IDE in another place, is replaced, and the link offered again until it
+is.</p>
+<p>Both do nothing outside the terminals of the IDE; the link is offered again
+for an extension an earlier IDE installed. An agent running takes them once
+started again. To stop it, remove the hook or the extension.</p>
+<h2 id="going-back-to-the-conversation">Going back to the conversation</h2>
+<p>A terminal that ran Claude Code goes back to its conversation, with <code>claude --resume</code>, in its folder (or, if nothing was said in it yet, which Claude
+Code does not keep, runs <code>claude</code> there again), and so does one that ran pi,
+the coding agent, with <code>pi --session</code>. Pi does not keep which conversation
+each of its processes is in: it is the one written last since that pi
+started, in its folder, so with two pi in the same folder each may go back
+to the one the other wrote last. Until something is said to it, pi writes
+nothing, and its arguments do not tell which it opened, as it sets its title
+over them: a pi the IDE went back to is then taken to be in that
+conversation still, and one found once is kept while the same pi runs. On a
+host, running Linux or macOS, or in a container too, once the title tells
+Claude Code or pi runs there: every few seconds, the IDE asks its agent
+there, connecting without asking for a password nor telling it, for the
+agents of the user running there, and goes back to the conversation of the
+one that started closest to when the title told it (one in the folder the
+shell there told first, if it did, or for pi in that of its title), and not
+of one another terminal goes back to; going back there in a login shell for
+it to be found. A terminal opened again so goes back, on the run after, to
+where it is then, not to where it was. Over ssh, the agents of its session
+there go first: those whose SSH_CONNECTION has the port of the Mac its ssh
+connects from. Otherwise, as when a router between them changes the port,
+through a ProxyJump, with a ControlMaster shared, or in a container, it
+cannot tell which terminal of the Mac runs which process there but by when
+they started: two agents of the same kind started at the same time on one
+host may be taken one for the other.</p>
+
+	<div class="turn"><a rel="prev" href="ide-command.html"><small>Previous</small>The ide command</a><a rel="next" href="production.html"><small>Next</small>Production</a>
+	</div>
+</article>
+</main>
+
+<footer class="status">
+	<span class="where" data-where>Guide</span>
+	<span class="links"><a href="https://github.com/madhosoi/ide-app/releases">v0.28.15</a><a href="https://github.com/madhosoi/ide-app/issues">Report a problem</a></span>
+	<label class="theme">Theme
+		<select data-theme-pick>
+			<option value="madhosoi">MadHosoi</option>
+			<option value="dracula">Dracula</option>
+			<option value="monokai">Monokai</option>
+			<option value="gruvbox">Gruvbox</option>
+		</select>
+	</label>
+</footer>
+
+<dialog class="palette" aria-label="Go to">
+	<input type="text" placeholder="Go to a feature or a page of the guide" aria-label="Go to" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="found">
+	<ul id="found" role="listbox"></ul>
+</dialog>
+<script>const INDEX=[{"t":"Download","a":"Get the IDE for your Mac","u":"../index.html#download"},{"t":"Agents","a":"On this site","u":"../index.html#agents"},{"t":"Hosts","a":"On this site","u":"../index.html#hosts"},{"t":"Production","a":"On this site","u":"../index.html#production"},{"t":"Kubernetes","a":"On this site","u":"../index.html#kubernetes"},{"t":"Everything else","a":"On this site","u":"../index.html#more"},{"t":"Speed","a":"On this site","u":"../index.html#speed"},{"t":"Goto Anything","a":"⌘P for files, symbols, lines and problems, ⇧⌘P for every command, and lists that learn","u":"../guide/goto.html"},{"t":"Tabs and columns","a":"The Start panel, two columns, what to open beside a file","u":"../guide/columns.html"},{"t":"Folders","a":"The sidebar, folders of the Mac, hosts and containers, the Trash","u":"../guide/folders.html"},{"t":"Status bar","a":"What it tells of a file and of a terminal, and what is clicked","u":"../guide/status-bar.html"},{"t":"Keys","a":"Every shortcut, and the macOS motions","u":"../guide/keys.html"},{"t":"Editing","a":"Several selections, growing the selection, brackets, folding, indentation","u":"../guide/editing.html"},{"t":"Themes","a":"MadHosoi, Dracula, Monokai and Gruvbox","u":"../guide/themes.html"},{"t":"Markdown preview","a":"Tables, alerts, LaTeX, images, emoji and Mermaid","u":"../guide/markdown.html"},{"t":"PDF","a":"The PDF viewer","u":"../guide/pdf.html"},{"t":"Never losing work","a":"Changes not saved, the session, files changed on disk","u":"../guide/session.html"},{"t":"Language servers","a":"Completion and problems with gopls for Go, pyright for Python, and others","u":"../guide/languages.html"},{"t":"YAML and Kubernetes manifests","a":"Problems and completion from the schemas of clusters and CRDs","u":"../guide/yaml.html"},{"t":"Compose files and Dockerfiles","a":"The schema of Compose, and the build checks of Dockerfiles","u":"../guide/docker.html"},{"t":"Terminal","a":"Terminals as tabs, their keys, the short prompt, links, how they open again","u":"../guide/terminal.html"},{"t":"Suggestions and completion","a":"The next command in grey, and what ⇥ can complete","u":"../guide/completion.html"},{"t":"The ide command","a":"Opening files from a terminal, also over ssh","u":"../guide/ide-command.html"},{"t":"Coding agents","a":"Claude Code and pi: what they do, their model and context, and what they ask the IDE","u":"../guide/agents.html"},{"t":"Production","a":"The tab in magenta, and commands asked before they run","u":"../guide/production.html"},{"t":"Hosts","a":"Files edited over ssh, and terminals that go on when the connection is lost","u":"../guide/remote.html"},{"t":"Containers","a":"Docker, Podman and development containers","u":"../guide/containers.html"},{"t":"Clusters","a":"The objects of a Kubernetes context as folders of YAML","u":"../guide/clusters.html"},{"t":"Git","a":"The gutter, diffs, commit and push, rebase, branches, pull requests","u":"../guide/git.html"},{"t":"Notes","a":"Sticky notes, encrypted, in the sidebar on the right","u":"../guide/notes.html"},{"t":"Context","a":"What is known of the word at the cursor: schemas, go doc, man pages","u":"../guide/context.html"},{"t":"Activity","a":"The log of what git, the files, the connections and the terminals did","u":"../guide/activity.html"},{"t":"Settings","a":"settings.json: fonts, indentation, the prompt of the terminals","u":"../guide/settings.html"}]</script>
+<script src="../site.js?v0.28.15"></script>
+</body>
+</html>

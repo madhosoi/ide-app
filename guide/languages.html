@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" data-theme="madhosoi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language servers · IDE</title>
+<meta name="description" content="Completion and problems with gopls for Go, pyright for Python, and others">
+<meta property="og:title" content="Language servers · IDE">
+<meta property="og:description" content="Completion and problems with gopls for Go, pyright for Python, and others">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#222222">
+<link rel="icon" type="image/png" href="../icon-64.png">
+<link rel="apple-touch-icon" href="../icon-256.png">
+<link rel="stylesheet" href="../site.css?v0.28.15">
+<script>try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to the content</a>
+
+<nav class="side" aria-label="Guide">
+	<a class="brand" href="../index.html"><img src="../icon-64.png" alt="" width="28" height="28">IDE</a>
+	<button class="goto" type="button" data-goto><span>Go to…</span><kbd>/</kbd></button>
+	<p class="folder">Getting around</p>
+	<ul class="tree">
+		<li><a href="goto.html">Goto Anything</a></li>
+		<li><a href="columns.html">Tabs and columns</a></li>
+		<li><a href="folders.html">Folders</a></li>
+		<li><a href="status-bar.html">Status bar</a></li>
+		<li><a href="keys.html">Keys</a></li>
+	</ul>
+	<p class="folder">Editing</p>
+	<ul class="tree">
+		<li><a href="editing.html">Editing</a></li>
+		<li><a href="themes.html">Themes</a></li>
+		<li><a href="markdown.html">Markdown preview</a></li>
+		<li><a href="pdf.html">PDF</a></li>
+		<li><a href="session.html">Never losing work</a></li>
+	</ul>
+	<p class="folder">Languages</p>
+	<ul class="tree">
+		<li><a href="languages.html" aria-current="page">Language servers</a></li>
+		<li><a href="yaml.html">YAML and Kubernetes manifests</a></li>
+		<li><a href="docker.html">Compose files and Dockerfiles</a></li>
+	</ul>
+	<p class="folder">Terminals and agents</p>
+	<ul class="tree">
+		<li><a href="terminal.html">Terminal</a></li>
+		<li><a href="completion.html">Suggestions and completion</a></li>
+		<li><a href="ide-command.html">The ide command</a></li>
+		<li><a href="agents.html">Coding agents</a></li>
+		<li><a href="production.html">Production</a></li>
+	</ul>
+	<p class="folder">Hosts, containers and clusters</p>
+	<ul class="tree">
+		<li><a href="remote.html">Hosts</a></li>
+		<li><a href="containers.html">Containers</a></li>
+		<li><a href="clusters.html">Clusters</a></li>
+	</ul>
+	<p class="folder">Git and the rest</p>
+	<ul class="tree">
+		<li><a href="git.html">Git</a></li>
+		<li><a href="notes.html">Notes</a></li>
+		<li><a href="context.html">Context</a></li>
+		<li><a href="activity.html">Activity</a></li>
+		<li><a href="settings.html">Settings</a></li>
+	</ul>
+</nav>
+
+<div class="tabs" role="navigation" aria-label="Site">
+	<a href="../index.html">IDE</a>
+	<a href="../guide/index.html" aria-current="page">Guide</a>
+	<button class="goto-small" type="button" data-goto>Go to…</button>
+	<a class="get" href="../index.html#download">Download</a>
+</div>
+
+<main id="main" tabindex="-1">
+<article class="prose">
+	<h1 id="language-servers">Language servers</h1>
+<p><span class="shot"><video muted loop playsinline preload="none" poster="../media/go.webp" src="../media/go.mp4" width="2400" height="1440" aria-label="Completing a method with gopls, a variable not used marked, then used"></video></span></p>
+<p>Go and Python are completed and checked by their language servers, gopls
+and pyright, which the IDE runs and talks to as a client of the Language
+Server Protocol: they know the packages, the types and the build of the
+project, and the IDE shows what they answer. Any other language with a
+server is too, once <code>settings.json</code> names it.</p>
+<h2 id="how-a-server-runs">How a server runs</h2>
+<p>A server is looked for where the IDE looks for the commands it runs
+(<code>PATH</code>, Homebrew, <code>/usr/local/go/bin</code>, npm's and pipx's folders), and in
+the folders of its own, as <code>~/go/bin</code> for gopls. When it is not found, the
+status bar says so once, with how to install it; without it, the language
+is as before: its colours, and what the IDE knows of it itself.</p>
+<p>A server runs for each workspace with a file of its language open, the
+folder its markers give (below), and only while one is open: it starts
+with the first file opened and stops with the last closed, and when the IDE
+quits. It is never run for a file not saved yet, nor for one on a host or
+in a container, whose tools would not be those of this Mac. A server that
+ends by itself is started again, three times in five minutes at most, and
+then left alone, said in the status bar; what is typed is never lost with
+it.</p>
+<p>The text is sent to it as it is typed, only what changed, and the IDE never
+waits for it: what it answers is shown when it comes, and an answer for
+text that changed since is thrown away.</p>
+<h2 id="problems">Problems</h2>
+<p>What the server finds is marked as the problems of YAML are: a dot in the
+gutter, the text underlined, red for errors and amber for warnings, the
+message in the status bar on its line, and F8, ⇧F8 and ⌘F8 to go through
+them. Those of the line being typed wait until it is left, or 0.7 s after
+the last key.</p>
+<h2 id="completion">Completion</h2>
+<p>A list of what can be written opens under the cursor after a <code>.</code>, as
+<code>fmt.</code>, and as the first letter of a word is typed; ⌘I asks for it
+anywhere. Each item has its kind and its type or signature, in the order
+the server ranks them; what is typed narrows it. ↑ and ↓ choose, ⇥ takes
+the one chosen, ⏎ too once one was chosen or the list was asked for, and ⎋
+closes it: ⏎ alone still breaks the line.</p>
+<h2 id="go">Go</h2>
+<p>gopls, the language server of the Go team: the errors of the compiler and
+the checks of <code>go vet</code>. It is looked for also in <code>$GOPATH/bin</code> and
+<code>~/go/bin</code>, where <code>go install</code> puts it:</p>
+<pre><code>go install golang.org/x/tools/gopls@latest
+</code></pre>
+<p>Its workspace is the folder of the nearest <code>go.work</code> above the file, or
+else of its <code>go.mod</code>, or else the file's own folder. <code>go doc</code> of the word
+at the cursor is in the context, with or without it.</p>
+<h2 id="python">Python</h2>
+<p>pyright, as <code>pyright-langserver --stdio</code>: the errors of types, names and
+imports.</p>
+<pre><code>npm install -g pyright      # or: brew install pyright
+</code></pre>
+<p>Its workspace is the folder of the nearest <code>pyrightconfig.json</code> above the
+file, or else of <code>pyproject.toml</code>, <code>setup.py</code> or <code>setup.cfg</code>, or else of
+the repository. The Python of the virtual environment of the workspace,
+<code>.venv</code> or else <code>venv</code>, is the one pyright reads the packages of; one
+named by the configuration of pyright, in <code>pyrightconfig.json</code> or in
+<code>[tool.pyright]</code> of <code>pyproject.toml</code>, comes first.</p>
+<p>pyright runs that Python to know its packages, and a repository cloned can
+have any program there. So it is given the virtual environment only in the
+folders you trust: until then it uses the <code>python3</code> of the <code>PATH</code>, and the
+status bar tells so. <strong>Python: Trust Virtual Environment…</strong> in the palette
+(⇧⌘P) trusts the folder of the file, and keeps it in <code>trusted_folders</code> of
+<code>settings.json</code>; the folders in it are trusted too. An agent cannot run it.</p>
+<h2 id="which-go-and-which-python">Which Go and which Python</h2>
+<p>The Context of the sidebar on the right (⌃⇧S), with no word at the
+cursor, tells under LANGUAGE SERVER how the server of the file runs: its
+state (starting, running, not installed with how to install it, failed
+with why, off in the settings), the workspace it runs for and the file
+that made it one, as <code>go.mod</code>, and what it builds or reads with. A click
+on a line copies it.</p>
+<ul>
+<li>Go: the version and the <code>go</code> of <code>go env</code>, run in the workspace as gopls
+runs it, so that the <code>toolchain</code> of <code>go.mod</code> is the one told; and
+<code>GOFLAGS</code>, if set.</li>
+<li>Python: the Python pyright reads the packages of, its version, and why
+that one: named by <code>pyrightconfig.json</code> or <code>[tool.pyright]</code> of
+<code>pyproject.toml</code>; from the settings (<code>python.pythonPath</code>); the virtual
+environment of the workspace; or else pyright's own, the first <code>python3</code>
+of the <code>PATH</code>. The version is that <code>pyvenv.cfg</code> tells: a Python of the
+workspace is not run to ask it. One not trusted is told as not used.</li>
+</ul>
+<p>The servers run with the environment of the IDE, not that of a shell: what
+<code>.zshrc</code> exports, a conda environment activated or the <code>VIRTUAL_ENV</code> of a
+terminal are not theirs.</p>
+<p>It is worked out once, as the server starts for the workspace, and again
+when it is started again.</p>
+<h2 id="settings">Settings</h2>
+<p>Each language by its name (Go, Python, Rust, Shell, JavaScript…), in
+<code>language_servers</code> of <code>settings.json</code>:</p>
+<pre><code class="language-json">{
+	&quot;language_servers&quot;: {
+		&quot;Go&quot;: {&quot;command&quot;: &quot;gopls&quot;, &quot;args&quot;: [&quot;-remote=auto&quot;]},
+		&quot;Python&quot;: {
+			&quot;command&quot;: &quot;basedpyright-langserver&quot;, &quot;args&quot;: [&quot;--stdio&quot;],
+			&quot;settings&quot;: {&quot;basedpyright&quot;: {&quot;analysis&quot;: {&quot;typeCheckingMode&quot;: &quot;strict&quot;}}}
+		},
+		&quot;Rust&quot;: {&quot;command&quot;: &quot;rust-analyzer&quot;}
+	}
+}
+</code></pre>
+<ul>
+<li><code>command</code> and <code>args</code>: another server, or other arguments; <code>&quot;off&quot;</code> runs
+none. Arguments alone are given to the server known.</li>
+<li><code>settings</code>: what the server is answered when it asks for its settings, by
+section, as <code>python.analysis</code>, written nested or with the dots as one
+key; over those the IDE gives itself, as the Python of the virtual
+environment.</li>
+<li><code>initialization_options</code>: sent to the server as it starts.</li>
+<li><code>root_markers</code>: the files that mark its workspace, in order, the nearest
+folder above the file with the first, or else with the second, and so on.</li>
+<li><code>language_id</code>: the language as the protocol names it, when it is not its
+name in lower case.</li>
+</ul>
+<p>A language the IDE knows no server of, as Rust, gets the one its <code>command</code>
+names, for the repository of the file unless <code>root_markers</code> say otherwise.</p>
+<p>Not yet: going to a definition, the signature of the call being typed,
+renaming, formatting and organising imports on save (see the
+requirements, L10 to L13).</p>
+
+	<div class="turn"><a rel="prev" href="session.html"><small>Previous</small>Never losing work</a><a rel="next" href="yaml.html"><small>Next</small>YAML and Kubernetes manifests</a>
+	</div>
+</article>
+</main>
+
+<footer class="status">
+	<span class="where" data-where>Guide</span>
+	<span class="links"><a href="https://github.com/madhosoi/ide-app/releases">v0.28.15</a><a href="https://github.com/madhosoi/ide-app/issues">Report a problem</a></span>
+	<label class="theme">Theme
+		<select data-theme-pick>
+			<option value="madhosoi">MadHosoi</option>
+			<option value="dracula">Dracula</option>
+			<option value="monokai">Monokai</option>
+			<option value="gruvbox">Gruvbox</option>
+		</select>
+	</label>
+</footer>
+
+<dialog class="palette" aria-label="Go to">
+	<input type="text" placeholder="Go to a feature or a page of the guide" aria-label="Go to" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="found">
+	<ul id="found" role="listbox"></ul>
+</dialog>
+<script>const INDEX=[{"t":"Download","a":"Get the IDE for your Mac","u":"../index.html#download"},{"t":"Agents","a":"On this site","u":"../index.html#agents"},{"t":"Hosts","a":"On this site","u":"../index.html#hosts"},{"t":"Production","a":"On this site","u":"../index.html#production"},{"t":"Kubernetes","a":"On this site","u":"../index.html#kubernetes"},{"t":"Everything else","a":"On this site","u":"../index.html#more"},{"t":"Speed","a":"On this site","u":"../index.html#speed"},{"t":"Goto Anything","a":"⌘P for files, symbols, lines and problems, ⇧⌘P for every command, and lists that learn","u":"../guide/goto.html"},{"t":"Tabs and columns","a":"The Start panel, two columns, what to open beside a file","u":"../guide/columns.html"},{"t":"Folders","a":"The sidebar, folders of the Mac, hosts and containers, the Trash","u":"../guide/folders.html"},{"t":"Status bar","a":"What it tells of a file and of a terminal, and what is clicked","u":"../guide/status-bar.html"},{"t":"Keys","a":"Every shortcut, and the macOS motions","u":"../guide/keys.html"},{"t":"Editing","a":"Several selections, growing the selection, brackets, folding, indentation","u":"../guide/editing.html"},{"t":"Themes","a":"MadHosoi, Dracula, Monokai and Gruvbox","u":"../guide/themes.html"},{"t":"Markdown preview","a":"Tables, alerts, LaTeX, images, emoji and Mermaid","u":"../guide/markdown.html"},{"t":"PDF","a":"The PDF viewer","u":"../guide/pdf.html"},{"t":"Never losing work","a":"Changes not saved, the session, files changed on disk","u":"../guide/session.html"},{"t":"Language servers","a":"Completion and problems with gopls for Go, pyright for Python, and others","u":"../guide/languages.html"},{"t":"YAML and Kubernetes manifests","a":"Problems and completion from the schemas of clusters and CRDs","u":"../guide/yaml.html"},{"t":"Compose files and Dockerfiles","a":"The schema of Compose, and the build checks of Dockerfiles","u":"../guide/docker.html"},{"t":"Terminal","a":"Terminals as tabs, their keys, the short prompt, links, how they open again","u":"../guide/terminal.html"},{"t":"Suggestions and completion","a":"The next command in grey, and what ⇥ can complete","u":"../guide/completion.html"},{"t":"The ide command","a":"Opening files from a terminal, also over ssh","u":"../guide/ide-command.html"},{"t":"Coding agents","a":"Claude Code and pi: what they do, their model and context, and what they ask the IDE","u":"../guide/agents.html"},{"t":"Production","a":"The tab in magenta, and commands asked before they run","u":"../guide/production.html"},{"t":"Hosts","a":"Files edited over ssh, and terminals that go on when the connection is lost","u":"../guide/remote.html"},{"t":"Containers","a":"Docker, Podman and development containers","u":"../guide/containers.html"},{"t":"Clusters","a":"The objects of a Kubernetes context as folders of YAML","u":"../guide/clusters.html"},{"t":"Git","a":"The gutter, diffs, commit and push, rebase, branches, pull requests","u":"../guide/git.html"},{"t":"Notes","a":"Sticky notes, encrypted, in the sidebar on the right","u":"../guide/notes.html"},{"t":"Context","a":"What is known of the word at the cursor: schemas, go doc, man pages","u":"../guide/context.html"},{"t":"Activity","a":"The log of what git, the files, the connections and the terminals did","u":"../guide/activity.html"},{"t":"Settings","a":"settings.json: fonts, indentation, the prompt of the terminals","u":"../guide/settings.html"}]</script>
+<script src="../site.js?v0.28.15"></script>
+</body>
+</html>

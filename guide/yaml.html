@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" data-theme="madhosoi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YAML and Kubernetes manifests · IDE</title>
+<meta name="description" content="Problems and completion from the schemas of clusters and CRDs">
+<meta property="og:title" content="YAML and Kubernetes manifests · IDE">
+<meta property="og:description" content="Problems and completion from the schemas of clusters and CRDs">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#222222">
+<link rel="icon" type="image/png" href="../icon-64.png">
+<link rel="apple-touch-icon" href="../icon-256.png">
+<link rel="stylesheet" href="../site.css?v0.28.15">
+<script>try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to the content</a>
+
+<nav class="side" aria-label="Guide">
+	<a class="brand" href="../index.html"><img src="../icon-64.png" alt="" width="28" height="28">IDE</a>
+	<button class="goto" type="button" data-goto><span>Go to…</span><kbd>/</kbd></button>
+	<p class="folder">Getting around</p>
+	<ul class="tree">
+		<li><a href="goto.html">Goto Anything</a></li>
+		<li><a href="columns.html">Tabs and columns</a></li>
+		<li><a href="folders.html">Folders</a></li>
+		<li><a href="status-bar.html">Status bar</a></li>
+		<li><a href="keys.html">Keys</a></li>
+	</ul>
+	<p class="folder">Editing</p>
+	<ul class="tree">
+		<li><a href="editing.html">Editing</a></li>
+		<li><a href="themes.html">Themes</a></li>
+		<li><a href="markdown.html">Markdown preview</a></li>
+		<li><a href="pdf.html">PDF</a></li>
+		<li><a href="session.html">Never losing work</a></li>
+	</ul>
+	<p class="folder">Languages</p>
+	<ul class="tree">
+		<li><a href="languages.html">Language servers</a></li>
+		<li><a href="yaml.html" aria-current="page">YAML and Kubernetes manifests</a></li>
+		<li><a href="docker.html">Compose files and Dockerfiles</a></li>
+	</ul>
+	<p class="folder">Terminals and agents</p>
+	<ul class="tree">
+		<li><a href="terminal.html">Terminal</a></li>
+		<li><a href="completion.html">Suggestions and completion</a></li>
+		<li><a href="ide-command.html">The ide command</a></li>
+		<li><a href="agents.html">Coding agents</a></li>
+		<li><a href="production.html">Production</a></li>
+	</ul>
+	<p class="folder">Hosts, containers and clusters</p>
+	<ul class="tree">
+		<li><a href="remote.html">Hosts</a></li>
+		<li><a href="containers.html">Containers</a></li>
+		<li><a href="clusters.html">Clusters</a></li>
+	</ul>
+	<p class="folder">Git and the rest</p>
+	<ul class="tree">
+		<li><a href="git.html">Git</a></li>
+		<li><a href="notes.html">Notes</a></li>
+		<li><a href="context.html">Context</a></li>
+		<li><a href="activity.html">Activity</a></li>
+		<li><a href="settings.html">Settings</a></li>
+	</ul>
+</nav>
+
+<div class="tabs" role="navigation" aria-label="Site">
+	<a href="../index.html">IDE</a>
+	<a href="../guide/index.html" aria-current="page">Guide</a>
+	<button class="goto-small" type="button" data-goto>Go to…</button>
+	<a class="get" href="../index.html#download">Download</a>
+</div>
+
+<main id="main" tabindex="-1">
+<article class="prose">
+	<h1 id="yaml-and-kubernetes-manifests">YAML and Kubernetes manifests</h1>
+<p><span class="shot"><video muted loop playsinline preload="none" poster="../media/yaml.webp" src="../media/yaml.mp4" width="2400" height="1440" aria-label="Completing a Deployment, a value of the wrong type marked, and folding"></video></span></p>
+<p>YAML is read as it is typed, with the parser of the tools of Kubernetes
+(go.yaml.in/yaml/v3), so that what it takes is what kubectl takes. What
+keeps it from being read, as a tab in the indentation, a key whose value
+cannot go there, or a key written twice in a mapping (which the parser
+leaves to whoever decodes it), is marked: a red dot in the gutter, the
+text underlined from where it is, and the message in the status bar while
+the cursor is on its line. Templates of Helm are not YAML until rendered,
+and are not checked. Files up to 64 KB are read at once; larger ones, up to
+4 MB, in the background, their problems shown once read.</p>
+<p>The status bar tells where the cursor is: the resource of the document it
+is in, as <code>Deployment/web</code>, and the path of its key, as yq writes it
+(<code>.spec.template.spec.containers[0].image</code>), which ⌃⇧Y copies. ⌘R lists the
+resources of the file, each document with a kind as <code>Kind/name</code>, with its
+namespace if it has one, and the keys at the top of the others, as
+<code>values.yaml</code>; it works on documents not valid yet, and on templates.</p>
+<h2 id="completion">Completion</h2>
+<p>As the first letter of a key is typed, at the start of a line, a list
+under it offers the keys the schema of the resource allows there and that
+are not written yet: the required first, the deprecated last, each with
+its type and the first sentence of its description. After <code>key: </code>, a
+value with values to choose from offers them: those of an enum, <code>true</code> and
+<code>false</code>, the default first. <code>kind:</code> offers the kinds of the cluster, and
+of the CustomResourceDefinitions of the folders, those of the <code>apiVersion</code>
+written if any, and <code>apiVersion:</code> the versions of the kind written. ⌘I
+asks for the list anywhere a key or a value goes.</p>
+<p>Typing narrows it, ↑ and ↓ choose, ⇥ takes the one chosen, and so does ⏎
+once one was chosen or the list was asked for with ⌘I: otherwise ⏎ breaks
+the line as ever. ⎋ closes it, and so does a space, a colon or the cursor
+leaving the word. A key taken is written with what goes after it: a space
+for a value, which then offers its own; the next line indented for an
+object; and a <code>- </code> under it for a list. It is one change to undo.</p>
+<p>The YAML is read by its indentation, not parsed, so that the list works
+while the document is half written: a key with no value, the line below
+it broken. The schemas are those it is checked with (below); a resource
+whose kind none of them knows offers nothing, and ⌘I tells so.</p>
+<h2 id="schemas">Schemas</h2>
+<p>The resources are checked against the schemas of their kinds, as the API
+server would: fields that do not exist (with the one meant, if one is a
+letter away or of another case), values of the wrong type, as <code>replicas: &quot;2&quot;</code>, values not among those allowed, and fields required but missing,
+marked at their line as the problems of reading the YAML are. The schemas
+come from:</p>
+<ul>
+<li>the CustomResourceDefinitions in the YAML files of the folders of this
+Mac open, and in the documents open, which take the place of their files
+as they are edited: any CRD of a repository is known before it is
+installed;</li>
+<li>the ConstraintTemplates of Gatekeeper, the same way: their constraints
+are checked, their parameters against the schema of the template;</li>
+<li>the cluster of the context of kubectl, its current one or the one chosen
+with ⌃⇧T, which the session keeps: all its kinds, CRDs installed
+included, as its API server publishes them (OpenAPI v3), each group and
+version fetched once the files need it;</li>
+<li>a catalog of the schemas of CRDs, that of datreeio
+(<a href="https://github.com/datreeio/CRDs-catalog">CRDs-catalog</a>), for the kinds
+neither the folders nor the cluster know, as the <code>Application</code> of Argo
+CD, the <code>HelmRelease</code> of Flux or the <code>Certificate</code> of cert-manager where
+they are not installed: the file of the kind, as
+<code>argoproj.io/application_v1alpha1.json</code>, is fetched in the background
+once a document needs it, and kept. The cluster comes first: a kind of
+a group it has is not looked for in the catalog.</li>
+</ul>
+<p>What the cluster publishes is kept in <code>~/Library/Caches/IDE/schemas</code>, a
+folder for each context, and fetched again only when the server says it
+changed: without the cluster, as when it is off or another network is
+needed, what was kept is used. The files of the catalog are kept in
+<code>~/Library/Caches/IDE/catalog</code>, used without the network after, and
+fetched again after a week; a kind it does not have is asked for again
+after a day. The status bar tells which: <code>⎈ dev</code>, <code>⎈ dev (kept)</code>, or,
+without a cluster, <code>⎈ the repositories and the catalog</code>. A kind none of
+them knows is not checked.</p>
+<p>Under what the context says of a key or a kind, it tells which schema
+said it: <code>From cluster dev</code>, <code>From the catalog of CRDs</code>, <code>From the definition in infra/crds/widget.yaml</code>, <code>From the Compose Specification</code>,
+or, for the values of a chart, <code>From the values.schema.json of chart api 2.0.0</code>; one made of its <code>values.yaml</code> adds that it does not mark the keys
+it lacks.</p>
+<p>Another copy of the catalog, as one kept inside a company, or none:</p>
+<pre><code class="language-json">{
+	&quot;crd_catalog&quot;: &quot;https://git.example.com/mirrors/CRDs-catalog/raw/main&quot;
+}
+</code></pre>
+<p><code>&quot;crd_catalog&quot;: &quot;off&quot;</code> turns it off. kubectl is looked for where Homebrew, Rancher Desktop and Docker
+install it, and runs with the plugins of its configuration, for the
+clusters that need one to log in.</p>
+<p>The problems of the line being typed wait until it is left, or for 0.7
+seconds after the last key, rather than telling of every letter of a key
+half written; the rest of the file is still checked meanwhile, the line
+typed left out of the document it is in, and each document of a file on
+its own, so that one that cannot be read leaves the others checked.</p>
+<p>The mistakes made most are told where they are and in words of what was
+written, rather than as the parser says them where what it was reading
+started: a tab that indents a line, at the tab; a quote not closed, where
+it opens, not at the end of the file; a line that lines up with no key
+above it, or a list item among keys, at that line; a value with <code>: </code> in
+it to quote; a <code>[</code> or a <code>{</code> not closed. Each problem of a line is
+underlined from where it is, errors in red, warnings in amber, and the
+status bar tells that at the cursor, with how many more the line has.</p>
+<p>F8 and ⇧F8 go to the next and the previous problem of the file, around its
+end, and tell it in the status bar; ⌘F8, or <code>!</code> in ⌘P, lists those of the
+files open, those of the active one first, filtered by what is typed after
+it.</p>
+<p>Return indents the next line after a key with no value, as <code>spec:</code>, or with
+a block scalar, as <code>run: |</code>, and lines it up with the key of an item of a
+list, as after <code>- name: web</code>, for the next key of the item. ⌃⇧U decodes or
+encodes base64 in place.</p>
+<h2 id="values-of-helm-charts">Values of Helm charts</h2>
+<p>The values an <code>Application</code> of Argo CD gives the chart it deploys, under
+<code>spec.source.helm.valuesObject</code>, or under that of each of <code>spec.sources</code>
+that has a chart, each from its own, are completed and explained from that
+chart: the keys of its values not written yet, with their types, defaults
+and descriptions, as for the fields of a resource. The chart is the one
+<code>repoURL</code>, <code>chart</code> and <code>targetRevision</code> name, fetched in the background
+from its repository of Helm the first time, as <code>targetRevision</code> asks: one
+version, or a range, as <code>1.2.*</code>, <code>^1.2.0</code> or <code>&gt;=1.0.0 &lt;2.0.0</code>, resolved by
+the index of the repository as Argo CD does. Charts in registries of OCI
+are fetched too, their <code>repoURL</code> written as Argo CD writes it, with no
+scheme (<code>ghcr.io/org/charts</code>), or with <code>oci://</code>: with <code>helm pull</code> when
+helm is installed, so that the registries you are logged in to with
+<code>helm registry login</code>, or with Docker, work as they do for helm; without
+helm, the registries that let anyone read them, a range resolved by
+their tags. Charts are kept in <code>~/Library/Caches/IDE/charts</code>, and the
+index of a repository for a day; without the network, a range takes the
+highest version kept.</p>
+<p>The values files an <code>Application</code> gives its charts in <code>helm.valueFiles</code>
+are completed and explained from them too, when they are in a
+repository of this Mac open: <code>$values/envs/prod.yaml</code>, in the repository
+of git of the source whose <code>ref</code> is <code>values</code>, as Argo CD writes the
+values of a chart kept apart from it; and <code>values-prod.yaml</code>, next to a
+chart of git, at the <code>path</code> of its source. The repository is known by the
+URL of its origin, however it is written (<code>https://github.com/org/config.git</code>
+or <code>git@github.com:org/config.git</code>). The Applications are looked for in
+the YAML of the folders open, and one open and changed tells it before
+it is saved. A file given to no chart is as any YAML.</p>
+<p>A values file of a chart of a folder of this Mac, as <code>values.yaml</code>,
+<code>values-prod.yaml</code> or <code>values.prod.yaml</code> next to its <code>Chart.yaml</code>, is
+completed and explained from that chart the same way, with the values of
+its dependencies under their names or aliases: from <code>charts/</code>, from
+<code>file://</code> folders, or fetched from their repositories.</p>
+<p>The schema of the values is the chart's <code>values.schema.json</code> when it has
+one, and the values are then checked with it as Helm 4 checks them, with
+the same validator (santhosh-tekuri/jsonschema), every keyword of every
+draft of JSON Schema, as <code>minimum</code>, <code>pattern</code> or <code>$ref</code>, and in the same
+words as <code>helm lint</code>, as <code>got string, want integer</code> or <code>additional properties 'portt' not allowed</code>: merged with the defaults of the chart,
+its <code>values.yaml</code>, as Helm merges them, so that a values file, or
+<code>valuesObject</code>, need not repeat what is required and the defaults have,
+and <code>null</code> takes a default away; and those of each subchart with its own
+<code>values.schema.json</code>, under its name or alias, merged with its defaults
+and <code>global</code>. A key not allowed is marked at that key; a key required and
+missing, at the object it is missing from. A schema with a <code>$ref</code> to
+another file or to the network, which the IDE does not read, is checked
+with the checks of the IDE instead.
+Otherwise it is made of its <code>values.yaml</code>: each key, the type of its
+default, the default, and the description the comments above it give, as
+<a href="https://github.com/norwoodj/helm-docs">helm-docs</a> writes them (<code># --</code>),
+or as plain comments; YAML commented out is left out. Such values are not checked,
+as charts take keys their <code>values.yaml</code> does not have.</p>
+<p>Not yet: <code>helm.values</code> written as a string, and the <code>HelmRelease</code> of
+Flux.</p>
+
+	<div class="turn"><a rel="prev" href="languages.html"><small>Previous</small>Language servers</a><a rel="next" href="docker.html"><small>Next</small>Compose files and Dockerfiles</a>
+	</div>
+</article>
+</main>
+
+<footer class="status">
+	<span class="where" data-where>Guide</span>
+	<span class="links"><a href="https://github.com/madhosoi/ide-app/releases">v0.28.15</a><a href="https://github.com/madhosoi/ide-app/issues">Report a problem</a></span>
+	<label class="theme">Theme
+		<select data-theme-pick>
+			<option value="madhosoi">MadHosoi</option>
+			<option value="dracula">Dracula</option>
+			<option value="monokai">Monokai</option>
+			<option value="gruvbox">Gruvbox</option>
+		</select>
+	</label>
+</footer>
+
+<dialog class="palette" aria-label="Go to">
+	<input type="text" placeholder="Go to a feature or a page of the guide" aria-label="Go to" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="found">
+	<ul id="found" role="listbox"></ul>
+</dialog>
+<script>const INDEX=[{"t":"Download","a":"Get the IDE for your Mac","u":"../index.html#download"},{"t":"Agents","a":"On this site","u":"../index.html#agents"},{"t":"Hosts","a":"On this site","u":"../index.html#hosts"},{"t":"Production","a":"On this site","u":"../index.html#production"},{"t":"Kubernetes","a":"On this site","u":"../index.html#kubernetes"},{"t":"Everything else","a":"On this site","u":"../index.html#more"},{"t":"Speed","a":"On this site","u":"../index.html#speed"},{"t":"Goto Anything","a":"⌘P for files, symbols, lines and problems, ⇧⌘P for every command, and lists that learn","u":"../guide/goto.html"},{"t":"Tabs and columns","a":"The Start panel, two columns, what to open beside a file","u":"../guide/columns.html"},{"t":"Folders","a":"The sidebar, folders of the Mac, hosts and containers, the Trash","u":"../guide/folders.html"},{"t":"Status bar","a":"What it tells of a file and of a terminal, and what is clicked","u":"../guide/status-bar.html"},{"t":"Keys","a":"Every shortcut, and the macOS motions","u":"../guide/keys.html"},{"t":"Editing","a":"Several selections, growing the selection, brackets, folding, indentation","u":"../guide/editing.html"},{"t":"Themes","a":"MadHosoi, Dracula, Monokai and Gruvbox","u":"../guide/themes.html"},{"t":"Markdown preview","a":"Tables, alerts, LaTeX, images, emoji and Mermaid","u":"../guide/markdown.html"},{"t":"PDF","a":"The PDF viewer","u":"../guide/pdf.html"},{"t":"Never losing work","a":"Changes not saved, the session, files changed on disk","u":"../guide/session.html"},{"t":"Language servers","a":"Completion and problems with gopls for Go, pyright for Python, and others","u":"../guide/languages.html"},{"t":"YAML and Kubernetes manifests","a":"Problems and completion from the schemas of clusters and CRDs","u":"../guide/yaml.html"},{"t":"Compose files and Dockerfiles","a":"The schema of Compose, and the build checks of Dockerfiles","u":"../guide/docker.html"},{"t":"Terminal","a":"Terminals as tabs, their keys, the short prompt, links, how they open again","u":"../guide/terminal.html"},{"t":"Suggestions and completion","a":"The next command in grey, and what ⇥ can complete","u":"../guide/completion.html"},{"t":"The ide command","a":"Opening files from a terminal, also over ssh","u":"../guide/ide-command.html"},{"t":"Coding agents","a":"Claude Code and pi: what they do, their model and context, and what they ask the IDE","u":"../guide/agents.html"},{"t":"Production","a":"The tab in magenta, and commands asked before they run","u":"../guide/production.html"},{"t":"Hosts","a":"Files edited over ssh, and terminals that go on when the connection is lost","u":"../guide/remote.html"},{"t":"Containers","a":"Docker, Podman and development containers","u":"../guide/containers.html"},{"t":"Clusters","a":"The objects of a Kubernetes context as folders of YAML","u":"../guide/clusters.html"},{"t":"Git","a":"The gutter, diffs, commit and push, rebase, branches, pull requests","u":"../guide/git.html"},{"t":"Notes","a":"Sticky notes, encrypted, in the sidebar on the right","u":"../guide/notes.html"},{"t":"Context","a":"What is known of the word at the cursor: schemas, go doc, man pages","u":"../guide/context.html"},{"t":"Activity","a":"The log of what git, the files, the connections and the terminals did","u":"../guide/activity.html"},{"t":"Settings","a":"settings.json: fonts, indentation, the prompt of the terminals","u":"../guide/settings.html"}]</script>
+<script src="../site.js?v0.28.15"></script>
+</body>
+</html>

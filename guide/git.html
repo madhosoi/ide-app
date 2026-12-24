@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" data-theme="madhosoi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git · IDE</title>
+<meta name="description" content="The gutter, diffs, commit and push, rebase, branches, pull requests">
+<meta property="og:title" content="Git · IDE">
+<meta property="og:description" content="The gutter, diffs, commit and push, rebase, branches, pull requests">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#222222">
+<link rel="icon" type="image/png" href="../icon-64.png">
+<link rel="apple-touch-icon" href="../icon-256.png">
+<link rel="stylesheet" href="../site.css?v0.28.15">
+<script>try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to the content</a>
+
+<nav class="side" aria-label="Guide">
+	<a class="brand" href="../index.html"><img src="../icon-64.png" alt="" width="28" height="28">IDE</a>
+	<button class="goto" type="button" data-goto><span>Go to…</span><kbd>/</kbd></button>
+	<p class="folder">Getting around</p>
+	<ul class="tree">
+		<li><a href="goto.html">Goto Anything</a></li>
+		<li><a href="columns.html">Tabs and columns</a></li>
+		<li><a href="folders.html">Folders</a></li>
+		<li><a href="status-bar.html">Status bar</a></li>
+		<li><a href="keys.html">Keys</a></li>
+	</ul>
+	<p class="folder">Editing</p>
+	<ul class="tree">
+		<li><a href="editing.html">Editing</a></li>
+		<li><a href="themes.html">Themes</a></li>
+		<li><a href="markdown.html">Markdown preview</a></li>
+		<li><a href="pdf.html">PDF</a></li>
+		<li><a href="session.html">Never losing work</a></li>
+	</ul>
+	<p class="folder">Languages</p>
+	<ul class="tree">
+		<li><a href="languages.html">Language servers</a></li>
+		<li><a href="yaml.html">YAML and Kubernetes manifests</a></li>
+		<li><a href="docker.html">Compose files and Dockerfiles</a></li>
+	</ul>
+	<p class="folder">Terminals and agents</p>
+	<ul class="tree">
+		<li><a href="terminal.html">Terminal</a></li>
+		<li><a href="completion.html">Suggestions and completion</a></li>
+		<li><a href="ide-command.html">The ide command</a></li>
+		<li><a href="agents.html">Coding agents</a></li>
+		<li><a href="production.html">Production</a></li>
+	</ul>
+	<p class="folder">Hosts, containers and clusters</p>
+	<ul class="tree">
+		<li><a href="remote.html">Hosts</a></li>
+		<li><a href="containers.html">Containers</a></li>
+		<li><a href="clusters.html">Clusters</a></li>
+	</ul>
+	<p class="folder">Git and the rest</p>
+	<ul class="tree">
+		<li><a href="git.html" aria-current="page">Git</a></li>
+		<li><a href="notes.html">Notes</a></li>
+		<li><a href="context.html">Context</a></li>
+		<li><a href="activity.html">Activity</a></li>
+		<li><a href="settings.html">Settings</a></li>
+	</ul>
+</nav>
+
+<div class="tabs" role="navigation" aria-label="Site">
+	<a href="../index.html">IDE</a>
+	<a href="../guide/index.html" aria-current="page">Guide</a>
+	<button class="goto-small" type="button" data-goto>Go to…</button>
+	<a class="get" href="../index.html#download">Download</a>
+</div>
+
+<main id="main" tabindex="-1">
+<article class="prose">
+	<h1 id="git">Git</h1>
+<p><span class="shot"><video muted loop playsinline preload="none" poster="../media/git.webp" src="../media/git.mp4" width="2400" height="1440" aria-label="Lines changed, the diff of the file, and one key to commit and push"></video></span></p>
+<p>In a git repository, the gutter marks the lines changed from what git has of
+the file (the index: the last commit, or what is staged since) as you type:
+a green bar for lines added, an amber one for lines modified and a red
+triangle where lines were deleted. ⌃. and ⌃, go to the next and previous
+change. The sidebar colours files and folders with changes, with a letter
+for files: U untracked, A added, M modified, ! conflict, in every folder
+open, each by its own repository.</p>
+<p>⌥⌘C shows in its tab how the file differs from what git has of it, the
+same as the gutter: in one column, the lines deleted in red before those
+added instead in green, the words changed within them brighter, with the
+number each line has in the old text and in the new one in the gutter.
+Away from the changes, the lines the same are folded, but for three around
+each. It cannot be edited, but is selected, copied and searched as any
+text, ⌃. and ⌃, go from change to change, and it follows the file as it
+changes. ⌥⌘C again shows the file at the line of the cursor. With no file
+changed shown, it lists the files changed in the repository in sight, to
+show the changes of the one chosen; all of a file git does not have is
+added.</p>
+<p>The git commands work in the repository in sight, never a guessed one: that
+of the file of the active tab, or of the folder the shell of the active
+terminal is in, as <code>cd</code> leaves it; with neither, that of the row selected in
+the sidebar, or of the only folder open, if the sidebar is shown. Otherwise
+they refuse, and say why. The status bar shows that repository and its
+branch, with ↑ and ↓ for commits not pushed or not pulled: the repositories
+of the open files and the terminals are read too, even in a folder that
+holds several. The prompts name it, as &quot;Commit 3 files in IDE on main, and
+push&quot;, and so do the messages of what was done.</p>
+<p>⌃⇧C commits every change of that repository, new files included, and
+pushes. It suggests the subject of the last commit as the
+message, and tells how many files will be committed. The branch is pushed to
+its upstream, even one of another name, as <code>git push</code> does. With nothing to
+commit, it pushes the commits not pushed yet. It never forces a push, nor
+makes branches in origin: a branch without an upstream is not pushed (set
+one once with <code>git push -u origin &lt;branch&gt;</code>), and neither is one that has
+diverged from its upstream, as after a rebase on a branch that was not up to
+date or a commit amended: it tells how many commits are only on each side,
+and origin is left as it is. It refuses while a rebase is stopped on
+conflicts. Git never asks for a password: it must not need one, with an SSH
+key in the agent or a credential helper.</p>
+<p>⌃⇧P pulls the upstream branch with rebase, or the branch of the same name
+of origin if there is no upstream: the commits not pushed go on top of those
+that came, as with <code>git pull --rebase</code>. ⌃⇧O lists the branches,
+the most recent first (but those chosen often in the repository, below),
+those of origin too: choosing one of origin makes a
+local branch that tracks it, and a name that is no branch yet, the last in
+the list, creates a new one. ⌃⇧R pulls another branch with rebase, a local
+one or one of origin: the one chosen last comes first, or else the pull
+request branch of the settings. Both fetch origin first, so that its new
+branches are listed. Changes not committed are kept aside meanwhile and put
+back; if they conflict with the commits that came, it tells which files have
+the conflicts, and the changes are kept in the stash too. These refuse to start while files of the repository have unsaved
+changes, and the open files that git changes are read again. On conflicts,
+the merge or the rebase stops for you to resolve them. Once they are
+resolved and saved, ⌃⇧G continues the rebase, adding the files that had
+them, and refuses while one still has conflict markers; ⌃⇧X aborts it, back
+to where the branch was, and ⌃⇧F leaves out the commit it stopped on.</p>
+<p>⌃⇧E goes back to what was last pushed: it discards the changes not
+committed, new files included but not those git ignores, and the commits
+not pushed, so that the branch is as its upstream, as <code>origin/main</code>, was
+last fetched (nothing is fetched first). It first says what it would
+discard, as &quot;Discard 3 files changed and 2 commits not pushed in IDE on
+main&quot;, and does nothing unless &quot;Discard, back to origin/main&quot; is chosen:
+⏎ alone keeps them. Nothing is lost for good: the changes are kept in the
+stash, which <code>git stash pop</code> brings back, and the commits in the reflog of
+git, which the status bar names, as <code>git reset --hard 1a2b3c4</code>. It refuses
+for a branch with no upstream, while a rebase or a merge is stopped on
+conflicts (⌃⇧X aborts it), and while a file of the repository has unsaved
+changes; the files open are read again.</p>
+<p>⌃⇧B opens a pull request from the branch checked out in Bitbucket Data
+Center, as the Sublime-Bitbucket-PR package does, or in GitLab or GitHub
+(below). It asks for the branch to
+merge into, the one of the settings by default, and sends the pull request
+as it is: it pushes nothing and checks nothing first, and an error of
+Bitbucket, as for a pull request already open, is shown in the status bar.
+The title is &quot;New Pull Request by&quot; the <code>user.name</code> of git, and the
+description the message of the last commit. With <code>pull_request_merge</code>, it is
+merged at once if Bitbucket allows it. The server is set in the settings:</p>
+<pre><code class="language-json">{
+	&quot;bitbucket_url&quot;: &quot;https://host/bitbucket&quot;,
+	&quot;bitbucket_user&quot;: &quot;&quot;,
+	&quot;pull_request_branch&quot;: &quot;main&quot;,
+	&quot;pull_request_merge&quot;: false
+}
+</code></pre>
+<p>The token, a personal or HTTP access token, is kept in the Keychain, with
+the host of the server as the account:</p>
+<pre><code>security add-generic-password -s &quot;IDE Bitbucket&quot; -a host -w
+</code></pre>
+<p>It is sent as a bearer token, or with <code>bitbucket_user</code> in basic
+authentication if that is set. The <code>BITBUCKET_TOKEN</code> environment variable is
+used when the Keychain has none.</p>
+<p>In GitLab, on premises or not, ⌃⇧B opens a merge request in the same way,
+for the repositories whose <code>origin</code> is on the host of <code>gitlab_url</code>, or for
+all of them if <code>bitbucket_url</code> is not set. The project is the path of the
+remote, with its groups. With <code>pull_request_merge</code>, once GitLab has checked
+that it can be merged, it is merged at once, or, while its pipeline runs,
+set to merge when the pipeline succeeds:</p>
+<pre><code class="language-json">{
+	&quot;gitlab_url&quot;: &quot;https://gitlab.example.com&quot;,
+	&quot;pull_request_branch&quot;: &quot;main&quot;,
+	&quot;pull_request_merge&quot;: true
+}
+</code></pre>
+<p>The token, a personal, group or project access token with the <code>api</code> scope,
+is kept in the Keychain too, with the host of the server as the account:</p>
+<pre><code>security add-generic-password -s &quot;IDE GitLab&quot; -a gitlab.example.com -w
+</code></pre>
+<p>The <code>GITLAB_TOKEN</code> environment variable is used when the Keychain has none,
+and then the token of glab, once logged in with <code>glab auth login</code>, in its
+configuration or in the Keychain.</p>
+<p>In GitHub, ⌃⇧B opens a pull request for the repositories on github.com,
+with no settings, and for those on the host of <code>github_url</code>, a server of
+GitHub Enterprise. With <code>pull_request_merge</code>, once GitHub has checked that
+it can be merged, it is merged in the first way the repository allows (a
+merge commit, squashing or rebasing), or, while its required checks run,
+set to merge once they pass, if the repository allows auto-merge. The token
+is that of gh, once logged in with <code>gh auth login</code>, unless the Keychain has
+one, with the host as the account, or <code>GITHUB_TOKEN</code> is set:</p>
+<pre><code>security add-generic-password -s &quot;IDE GitHub&quot; -a github.com -w
+</code></pre>
+<p>When more than one of <code>bitbucket_url</code>, <code>gitlab_url</code> and <code>github_url</code> is set,
+a repository goes to the one on the host of its <code>origin</code>; with only one, all
+those not on github.com go to it, whatever the name of their host, as an
+alias of ssh.</p>
+<p>In the sidebar, a folder open in a repository whose <code>origin</code> is on GitHub,
+GitLab or Bitbucket has, instead of the briefcase, a cat's head, a fox's or
+a bucket, as the host of <code>origin</code> tells: the server of the settings on it,
+or else its name.</p>
+<p>It runs the <code>git</code> command (from Homebrew, or the Xcode command line tools),
+again when a folder or file is opened or saved and when the window gets the
+focus back, so that what is done in a terminal shows up.</p>
+
+	<div class="turn"><a rel="prev" href="clusters.html"><small>Previous</small>Clusters</a><a rel="next" href="notes.html"><small>Next</small>Notes</a>
+	</div>
+</article>
+</main>
+
+<footer class="status">
+	<span class="where" data-where>Guide</span>
+	<span class="links"><a href="https://github.com/madhosoi/ide-app/releases">v0.28.15</a><a href="https://github.com/madhosoi/ide-app/issues">Report a problem</a></span>
+	<label class="theme">Theme
+		<select data-theme-pick>
+			<option value="madhosoi">MadHosoi</option>
+			<option value="dracula">Dracula</option>
+			<option value="monokai">Monokai</option>
+			<option value="gruvbox">Gruvbox</option>
+		</select>
+	</label>
+</footer>
+
+<dialog class="palette" aria-label="Go to">
+	<input type="text" placeholder="Go to a feature or a page of the guide" aria-label="Go to" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="found">
+	<ul id="found" role="listbox"></ul>
+</dialog>
+<script>const INDEX=[{"t":"Download","a":"Get the IDE for your Mac","u":"../index.html#download"},{"t":"Agents","a":"On this site","u":"../index.html#agents"},{"t":"Hosts","a":"On this site","u":"../index.html#hosts"},{"t":"Production","a":"On this site","u":"../index.html#production"},{"t":"Kubernetes","a":"On this site","u":"../index.html#kubernetes"},{"t":"Everything else","a":"On this site","u":"../index.html#more"},{"t":"Speed","a":"On this site","u":"../index.html#speed"},{"t":"Goto Anything","a":"⌘P for files, symbols, lines and problems, ⇧⌘P for every command, and lists that learn","u":"../guide/goto.html"},{"t":"Tabs and columns","a":"The Start panel, two columns, what to open beside a file","u":"../guide/columns.html"},{"t":"Folders","a":"The sidebar, folders of the Mac, hosts and containers, the Trash","u":"../guide/folders.html"},{"t":"Status bar","a":"What it tells of a file and of a terminal, and what is clicked","u":"../guide/status-bar.html"},{"t":"Keys","a":"Every shortcut, and the macOS motions","u":"../guide/keys.html"},{"t":"Editing","a":"Several selections, growing the selection, brackets, folding, indentation","u":"../guide/editing.html"},{"t":"Themes","a":"MadHosoi, Dracula, Monokai and Gruvbox","u":"../guide/themes.html"},{"t":"Markdown preview","a":"Tables, alerts, LaTeX, images, emoji and Mermaid","u":"../guide/markdown.html"},{"t":"PDF","a":"The PDF viewer","u":"../guide/pdf.html"},{"t":"Never losing work","a":"Changes not saved, the session, files changed on disk","u":"../guide/session.html"},{"t":"Language servers","a":"Completion and problems with gopls for Go, pyright for Python, and others","u":"../guide/languages.html"},{"t":"YAML and Kubernetes manifests","a":"Problems and completion from the schemas of clusters and CRDs","u":"../guide/yaml.html"},{"t":"Compose files and Dockerfiles","a":"The schema of Compose, and the build checks of Dockerfiles","u":"../guide/docker.html"},{"t":"Terminal","a":"Terminals as tabs, their keys, the short prompt, links, how they open again","u":"../guide/terminal.html"},{"t":"Suggestions and completion","a":"The next command in grey, and what ⇥ can complete","u":"../guide/completion.html"},{"t":"The ide command","a":"Opening files from a terminal, also over ssh","u":"../guide/ide-command.html"},{"t":"Coding agents","a":"Claude Code and pi: what they do, their model and context, and what they ask the IDE","u":"../guide/agents.html"},{"t":"Production","a":"The tab in magenta, and commands asked before they run","u":"../guide/production.html"},{"t":"Hosts","a":"Files edited over ssh, and terminals that go on when the connection is lost","u":"../guide/remote.html"},{"t":"Containers","a":"Docker, Podman and development containers","u":"../guide/containers.html"},{"t":"Clusters","a":"The objects of a Kubernetes context as folders of YAML","u":"../guide/clusters.html"},{"t":"Git","a":"The gutter, diffs, commit and push, rebase, branches, pull requests","u":"../guide/git.html"},{"t":"Notes","a":"Sticky notes, encrypted, in the sidebar on the right","u":"../guide/notes.html"},{"t":"Context","a":"What is known of the word at the cursor: schemas, go doc, man pages","u":"../guide/context.html"},{"t":"Activity","a":"The log of what git, the files, the connections and the terminals did","u":"../guide/activity.html"},{"t":"Settings","a":"settings.json: fonts, indentation, the prompt of the terminals","u":"../guide/settings.html"}]</script>
+<script src="../site.js?v0.28.15"></script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en" data-theme="madhosoi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keys · IDE</title>
+<meta name="description" content="Every shortcut, and the macOS motions">
+<meta property="og:title" content="Keys · IDE">
+<meta property="og:description" content="Every shortcut, and the macOS motions">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#222222">
+<link rel="icon" type="image/png" href="../icon-64.png">
+<link rel="apple-touch-icon" href="../icon-256.png">
+<link rel="stylesheet" href="../site.css?v0.28.15">
+<script>try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to the content</a>
+
+<nav class="side" aria-label="Guide">
+	<a class="brand" href="../index.html"><img src="../icon-64.png" alt="" width="28" height="28">IDE</a>
+	<button class="goto" type="button" data-goto><span>Go to…</span><kbd>/</kbd></button>
+	<p class="folder">Getting around</p>
+	<ul class="tree">
+		<li><a href="goto.html">Goto Anything</a></li>
+		<li><a href="columns.html">Tabs and columns</a></li>
+		<li><a href="folders.html">Folders</a></li>
+		<li><a href="status-bar.html">Status bar</a></li>
+		<li><a href="keys.html" aria-current="page">Keys</a></li>
+	</ul>
+	<p class="folder">Editing</p>
+	<ul class="tree">
+		<li><a href="editing.html">Editing</a></li>
+		<li><a href="themes.html">Themes</a></li>
+		<li><a href="markdown.html">Markdown preview</a></li>
+		<li><a href="pdf.html">PDF</a></li>
+		<li><a href="session.html">Never losing work</a></li>
+	</ul>
+	<p class="folder">Languages</p>
+	<ul class="tree">
+		<li><a href="languages.html">Language servers</a></li>
+		<li><a href="yaml.html">YAML and Kubernetes manifests</a></li>
+		<li><a href="docker.html">Compose files and Dockerfiles</a></li>
+	</ul>
+	<p class="folder">Terminals and agents</p>
+	<ul class="tree">
+		<li><a href="terminal.html">Terminal</a></li>
+		<li><a href="completion.html">Suggestions and completion</a></li>
+		<li><a href="ide-command.html">The ide command</a></li>
+		<li><a href="agents.html">Coding agents</a></li>
+		<li><a href="production.html">Production</a></li>
+	</ul>
+	<p class="folder">Hosts, containers and clusters</p>
+	<ul class="tree">
+		<li><a href="remote.html">Hosts</a></li>
+		<li><a href="containers.html">Containers</a></li>
+		<li><a href="clusters.html">Clusters</a></li>
+	</ul>
+	<p class="folder">Git and the rest</p>
+	<ul class="tree">
+		<li><a href="git.html">Git</a></li>
+		<li><a href="notes.html">Notes</a></li>
+		<li><a href="context.html">Context</a></li>
+		<li><a href="activity.html">Activity</a></li>
+		<li><a href="settings.html">Settings</a></li>
+	</ul>
+</nav>
+
+<div class="tabs" role="navigation" aria-label="Site">
+	<a href="../index.html">IDE</a>
+	<a href="../guide/index.html" aria-current="page">Guide</a>
+	<button class="goto-small" type="button" data-goto>Go to…</button>
+	<a class="get" href="../index.html#download">Download</a>
+</div>
+
+<main id="main" tabindex="-1">
+<article class="prose">
+	<h1 id="keys">Keys</h1>
+<p>Every command is also in the command palette, ⇧⌘P, with its keys: type to filter, ⏎ runs it.
+How commands are found is told in <a href="goto.html">Goto Anything</a>.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⇧⌘P</td>
+<td>Command palette: every command with its shortcut; type to filter, ⏎ runs</td>
+</tr>
+<tr>
+<td>⌘P</td>
+<td>Goto Anything: fuzzy file search; <code>:123</code> jumps to a line (⌃G), <code>@name</code> to a symbol (⌘R), <code>#name</code> to an object of the clusters of k8s open in the sidebar</td>
+</tr>
+<tr>
+<td>⌘R</td>
+<td>Go to Symbol: the functions, methods and types of the file shown (<code>Type.Method</code>), the headings of Markdown, the blocks of Terraform, the resources of YAML (<code>Deployment/web (namespace)</code>), the services, networks and volumes of Compose (<code>service web</code>); ⏎ goes to it</td>
+</tr>
+<tr>
+<td>⌃⇧Y</td>
+<td>YAML: copy the path of the key at the cursor, as yq writes it (<code>.spec.template.spec.containers[0].image</code>)</td>
+</tr>
+<tr>
+<td>⌃⇧T</td>
+<td>YAML: check the resources with the schemas of another context of kubectl, or read those of the same again (see <a href="yaml.html">YAML</a>)</td>
+</tr>
+<tr>
+<td>F8 / ⇧F8</td>
+<td>Go to the next or the previous problem of the file</td>
+</tr>
+<tr>
+<td>⌘F8</td>
+<td>List the problems of the files open (⌘P and <code>!</code>)</td>
+</tr>
+<tr>
+<td>⌃⇧U</td>
+<td>Decode the selection from base64, as the values of a Secret, or encode it; without a selection, the value of the key of the line</td>
+</tr>
+<tr>
+<td>⌘F, ⌘G, ⇧⌘G</td>
+<td>Find, next, previous (case sensitive only if the query has capitals); a click on the text closes Find and leaves the focus there, ⌘G still going on</td>
+</tr>
+<tr>
+<td>⇧⌘F or ⌥⌘F</td>
+<td>Find and replace: ⏎ replaces and goes to the next, ⇧⏎ skips, ⌥⏎ replaces all (one undo); ⇥ switches field</td>
+</tr>
+<tr>
+<td>⌘S, ⇧⌘S</td>
+<td>Save, save as by path</td>
+</tr>
+<tr>
+<td>⌥⇧⌘S</td>
+<td>Save as, in the Save dialog of macOS</td>
+</tr>
+<tr>
+<td>⌘O</td>
+<td>Open a file or folder by path, with completions: ↑/↓ choose, ⇥ completes, ⏎ opens or enters a folder. A folder is added to the sidebar, after those open</td>
+</tr>
+<tr>
+<td>⇧⌘O</td>
+<td>Open files or a folder in the Open dialog of macOS</td>
+</tr>
+<tr>
+<td>⌃⇧W</td>
+<td>Remove the folder of the row selected, or of the file shown, from the sidebar (or the × on its row); those of a host or container close their tabs</td>
+</tr>
+<tr>
+<td>⌘N, ⌘W</td>
+<td>New tab, close tab</td>
+</tr>
+<tr>
+<td>⇧⌘T</td>
+<td>Open again the file of the tab closed last (up to 30), in its column, with its selection, or as it reads if it was a preview</td>
+</tr>
+<tr>
+<td>⌥⌘N, ⇧⌘N</td>
+<td>New file, new folder, by path: in the folder selected in the sidebar (or that of the file selected), else the folder of the file shown, else the first folder open, else the home folder</td>
+</tr>
+<tr>
+<td>F2, ⌃⌘⌫</td>
+<td>Rename or move, delete (to the Trash): the file or folder selected in the sidebar, else the file shown; the tabs of the files follow them. When the Trash cannot take it (another disk, a host), it offers to delete it for good, which takes another ⏎. Where the move to the Trash was always confirmed, it stops asking (see <a href="folders.html#the-trash">Folders</a>)</td>
+</tr>
+<tr>
+<td>⌃⇧⌘⌫</td>
+<td>Put back what was moved to the Trash last, where it was</td>
+</tr>
+<tr>
+<td>⌃⇧D, ⌃⇧M</td>
+<td>Copy or move the file shown, by path, also to or from a host or a container (into a folder, with its name), keeping its permissions. The copy has the document as shown, with the changes not saved; the tab stays on the original. A move takes the file as it is on disk and the tab follows it, keeping the changes not saved. Neither writes over a file</td>
+</tr>
+<tr>
+<td>⌥⌘←/→, ⇧⌘[ / ], ⌘1…9</td>
+<td>Switch tab, in the column with the focus</td>
+</tr>
+<tr>
+<td>⌥⌘1, ⌥⌘2</td>
+<td>One column of tabs, or two side by side; back to one, all the tabs are in it. Files open in the left one, whichever has the focus, and ⌘N in the one with it. Dragging the line between them makes one wider than the other, and a double click on it as wide again</td>
+</tr>
+<tr>
+<td>⌃⌘←/→</td>
+<td>Move the tab to the left or the right column (splitting in two)</td>
+</tr>
+<tr>
+<td>⌃⌥←/→</td>
+<td>Focus the left or the right column; a click in it does too</td>
+</tr>
+<tr>
+<td>⌃⇧A or ⌘B</td>
+<td>Toggle the sidebar</td>
+</tr>
+<tr>
+<td>⌃⇧S</td>
+<td>Toggle the sidebar on the right, of the notes and the context (see <a href="notes.html">Notes</a> and <a href="context.html">Context</a>)</td>
+</tr>
+<tr>
+<td>⌃⌘F</td>
+<td>Enter or exit full screen (View menu)</td>
+</tr>
+<tr>
+<td>Help → About IDE</td>
+<td>The About panel of macOS: name, icon, version (with the commit it is built from) and the link to the repository</td>
+</tr>
+<tr>
+<td>⌥Z</td>
+<td>Toggle word wrap (on by default; remembered in <code>~/Library/Application Support/IDE/settings.json</code>)</td>
+</tr>
+<tr>
+<td>⌃⇧V</td>
+<td>Toggle between the preview of a Markdown file, which it opens in, and its text (see <a href="markdown.html">Markdown preview</a>)</td>
+</tr>
+<tr>
+<td>⌘+ / ⌘- / ⌘0</td>
+<td>Text size for this run; ⌘0 goes back to the size in the settings</td>
+</tr>
+<tr>
+<td>⌘,</td>
+<td>Open the settings (see <a href="settings.html">Settings</a>)</td>
+</tr>
+<tr>
+<td>⌥⌘I</td>
+<td>Show frame times in the status bar</td>
+</tr>
+<tr>
+<td>⌃⇧L</td>
+<td>Show the activity: what git, the files, the connections and the terminals did (see <a href="activity.html">Activity</a>)</td>
+</tr>
+<tr>
+<td>⌃⇧Z</td>
+<td>Forget the commands learned in the terminals, once asked (see <a href="completion.html">Suggestions and completion</a>)</td>
+</tr>
+<tr>
+<td>⌃` (⌃º on a Spanish keyboard)</td>
+<td>Open a terminal in a new tab (see <a href="terminal.html">Terminal</a>)</td>
+</tr>
+<tr>
+<td>⌃⇧` (⌃⇧º on a Spanish keyboard)</td>
+<td>Open a shell on a host, kept there, asking for the host (see <a href="remote.html">Hosts</a>)</td>
+</tr>
+<tr>
+<td>⌘-click in a terminal</td>
+<td>Open the file, at its line, or the URL under the pointer (see <a href="terminal.html#links">Links</a>)</td>
+</tr>
+<tr>
+<td>⌘↑ / ⌘↓ in a terminal</td>
+<td>Scroll to the prompt before or after, with zsh</td>
+</tr>
+<tr>
+<td>⌘⇧A in a terminal</td>
+<td>Select the output of the last command, with zsh</td>
+</tr>
+<tr>
+<td>→ in a terminal</td>
+<td>Type the command suggested in grey, with zsh</td>
+</tr>
+<tr>
+<td>⇥ in a terminal</td>
+<td>List what can complete the word at the cursor, as zsh's ⇥ finds it, with what each means, with zsh (see <a href="completion.html">Suggestions and completion</a>)</td>
+</tr>
+<tr>
+<td>⌥← ⌥→ / ⌘← ⌘→ in a terminal</td>
+<td>Move by word, or to the start or the end of the command typed; ⌥⌫ and ⌘⌫ delete a word or to the start; ⌥-click moves the cursor there, with zsh</td>
+</tr>
+<tr>
+<td>⌘/</td>
+<td>Toggle line comment</td>
+</tr>
+<tr>
+<td>⌘I</td>
+<td>Complete the word at the cursor: in YAML, the keys and values its schema allows (see <a href="yaml.html">YAML</a>)</td>
+</tr>
+<tr>
+<td>⌥⌘[ / ⌥⌘]</td>
+<td>Fold the block the cursor is in, or unfold it; ⇧⌥⌘] unfolds all, ⌥⌘0 folds every block of a level (see <a href="editing.html#folding">Folding</a>)</td>
+</tr>
+<tr>
+<td>⌘] / ⌘[, Tab / ⇧Tab</td>
+<td>Indent, unindent</td>
+</tr>
+<tr>
+<td>⌃⇧I</td>
+<td>Indentation of the document shown: spaces or tabs, the tab width, converting the lines to spaces or to tabs (one undo), or detecting it from the file again</td>
+</tr>
+<tr>
+<td>⇧⌘D</td>
+<td>Duplicate line or selection</td>
+</tr>
+<tr>
+<td>⌃⌘↑/↓</td>
+<td>Move lines up or down</td>
+</tr>
+<tr>
+<td>⌥-drag, ⌃⇧↑/↓</td>
+<td>Column selection: typing, ⌫, ⌦, copy, cut and paste act on every line (a paste with as many lines as selected puts one on each); an arrow or ⎋ ends it</td>
+</tr>
+<tr>
+<td>⌘L</td>
+<td>Select line</td>
+</tr>
+<tr>
+<td>⌘D</td>
+<td>Select the word at the cursor, then add a selection of the next place its text is at (whole words only when started from a caret), going around the end. Typing, ⌫, ⌦, ⏎, the arrows (with ⇧, ⌥, ⌘), copy, cut and paste act at every selection (a paste with as many lines as selections puts one at each); ⎋, a click or another command leaves the selection of the cursor only</td>
+</tr>
+<tr>
+<td>⌥↑ / ⌥↓</td>
+<td>Expand the selection to the word, the string without and with its quotes, what is in brackets and the brackets with it, the text of the line, the line, the block indented under it and those around it (YAML, Python), the whole text; ⌥↓ goes back</td>
+</tr>
+<tr>
+<td>⌘Z, ⇧⌘Z</td>
+<td>Undo, redo</td>
+</tr>
+<tr>
+<td>⌃. / ⌃,</td>
+<td>Next or previous change from git</td>
+</tr>
+<tr>
+<td>⌥⌘C</td>
+<td>Git: show the changes of the file, or of one of the files changed (see <a href="git.html">Git</a>)</td>
+</tr>
+<tr>
+<td>⌃⇧C</td>
+<td>Git: commit every change and push (see <a href="git.html">Git</a>)</td>
+</tr>
+<tr>
+<td>⌃⇧B</td>
+<td>Git: create a Bitbucket pull request (see <a href="git.html">Git</a>)</td>
+</tr>
+<tr>
+<td>⌃⇧P</td>
+<td>Git: pull, with rebase</td>
+</tr>
+<tr>
+<td>⌃⇧O</td>
+<td>Git: switch to another branch, or create one</td>
+</tr>
+<tr>
+<td>⌃⇧R</td>
+<td>Git: pull with rebase from another branch, local or of origin</td>
+</tr>
+<tr>
+<td>⌃⇧G / ⌃⇧X / ⌃⇧F</td>
+<td>Git: continue, abort, or skip the commit of a rebase stopped on conflicts</td>
+</tr>
+<tr>
+<td>⌃⇧E</td>
+<td>Git: discard the changes not committed and the commits not pushed, back to the upstream, after asking</td>
+</tr>
+<tr>
+<td>⌃⇧H</td>
+<td>Remote: connect to a host of <code>~/.ssh/config</code>, or <code>user@host</code>, and open a folder or file there (see <a href="remote.html">Hosts</a>)</td>
+</tr>
+<tr>
+<td>⌃⇧K</td>
+<td>Remote: attach to a container running, and open a folder or file in it (see <a href="containers.html">Containers</a>)</td>
+</tr>
+<tr>
+<td>⌃⇧J</td>
+<td>Remote: open the folder of the file shown in its development container, in its place in the sidebar (<code>.devcontainer/devcontainer.json</code>)</td>
+</tr>
+<tr>
+<td>⌃⇧N</td>
+<td>Remote: open the objects of a context of kubectl as a folder of the sidebar, read only (see <a href="clusters.html">Clusters</a>)</td>
+</tr>
+<tr>
+<td>⌘C / ⌘X without selection</td>
+<td>Copy or cut the whole line</td>
+</tr>
+</tbody>
+</table></div>
+<p>Plus the usual macOS motions: ⌥←/→ by word, ⌘←/→ line start and end,
+⌘↑/↓ document start and end, ⌥⌫ and ⌘⌫ to delete by word and to line start,
+double click for words, triple click or the gutter for lines.</p>
+
+	<div class="turn"><a rel="prev" href="status-bar.html"><small>Previous</small>Status bar</a><a rel="next" href="editing.html"><small>Next</small>Editing</a>
+	</div>
+</article>
+</main>
+
+<footer class="status">
+	<span class="where" data-where>Guide</span>
+	<span class="links"><a href="https://github.com/madhosoi/ide-app/releases">v0.28.15</a><a href="https://github.com/madhosoi/ide-app/issues">Report a problem</a></span>
+	<label class="theme">Theme
+		<select data-theme-pick>
+			<option value="madhosoi">MadHosoi</option>
+			<option value="dracula">Dracula</option>
+			<option value="monokai">Monokai</option>
+			<option value="gruvbox">Gruvbox</option>
+		</select>
+	</label>
+</footer>
+
+<dialog class="palette" aria-label="Go to">
+	<input type="text" placeholder="Go to a feature or a page of the guide" aria-label="Go to" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="found">
+	<ul id="found" role="listbox"></ul>
+</dialog>
+<script>const INDEX=[{"t":"Download","a":"Get the IDE for your Mac","u":"../index.html#download"},{"t":"Agents","a":"On this site","u":"../index.html#agents"},{"t":"Hosts","a":"On this site","u":"../index.html#hosts"},{"t":"Production","a":"On this site","u":"../index.html#production"},{"t":"Kubernetes","a":"On this site","u":"../index.html#kubernetes"},{"t":"Everything else","a":"On this site","u":"../index.html#more"},{"t":"Speed","a":"On this site","u":"../index.html#speed"},{"t":"Goto Anything","a":"⌘P for files, symbols, lines and problems, ⇧⌘P for every command, and lists that learn","u":"../guide/goto.html"},{"t":"Tabs and columns","a":"The Start panel, two columns, what to open beside a file","u":"../guide/columns.html"},{"t":"Folders","a":"The sidebar, folders of the Mac, hosts and containers, the Trash","u":"../guide/folders.html"},{"t":"Status bar","a":"What it tells of a file and of a terminal, and what is clicked","u":"../guide/status-bar.html"},{"t":"Keys","a":"Every shortcut, and the macOS motions","u":"../guide/keys.html"},{"t":"Editing","a":"Several selections, growing the selection, brackets, folding, indentation","u":"../guide/editing.html"},{"t":"Themes","a":"MadHosoi, Dracula, Monokai and Gruvbox","u":"../guide/themes.html"},{"t":"Markdown preview","a":"Tables, alerts, LaTeX, images, emoji and Mermaid","u":"../guide/markdown.html"},{"t":"PDF","a":"The PDF viewer","u":"../guide/pdf.html"},{"t":"Never losing work","a":"Changes not saved, the session, files changed on disk","u":"../guide/session.html"},{"t":"Language servers","a":"Completion and problems with gopls for Go, pyright for Python, and others","u":"../guide/languages.html"},{"t":"YAML and Kubernetes manifests","a":"Problems and completion from the schemas of clusters and CRDs","u":"../guide/yaml.html"},{"t":"Compose files and Dockerfiles","a":"The schema of Compose, and the build checks of Dockerfiles","u":"../guide/docker.html"},{"t":"Terminal","a":"Terminals as tabs, their keys, the short prompt, links, how they open again","u":"../guide/terminal.html"},{"t":"Suggestions and completion","a":"The next command in grey, and what ⇥ can complete","u":"../guide/completion.html"},{"t":"The ide command","a":"Opening files from a terminal, also over ssh","u":"../guide/ide-command.html"},{"t":"Coding agents","a":"Claude Code and pi: what they do, their model and context, and what they ask the IDE","u":"../guide/agents.html"},{"t":"Production","a":"The tab in magenta, and commands asked before they run","u":"../guide/production.html"},{"t":"Hosts","a":"Files edited over ssh, and terminals that go on when the connection is lost","u":"../guide/remote.html"},{"t":"Containers","a":"Docker, Podman and development containers","u":"../guide/containers.html"},{"t":"Clusters","a":"The objects of a Kubernetes context as folders of YAML","u":"../guide/clusters.html"},{"t":"Git","a":"The gutter, diffs, commit and push, rebase, branches, pull requests","u":"../guide/git.html"},{"t":"Notes","a":"Sticky notes, encrypted, in the sidebar on the right","u":"../guide/notes.html"},{"t":"Context","a":"What is known of the word at the cursor: schemas, go doc, man pages","u":"../guide/context.html"},{"t":"Activity","a":"The log of what git, the files, the connections and the terminals did","u":"../guide/activity.html"},{"t":"Settings","a":"settings.json: fonts, indentation, the prompt of the terminals","u":"../guide/settings.html"}]</script>
+<script src="../site.js?v0.28.15"></script>
+</body>
+</html>
